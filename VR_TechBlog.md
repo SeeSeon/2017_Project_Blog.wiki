@@ -126,7 +126,7 @@ Google Cardboard SDK
 구글에서는 카드보드에 관련한 SDK를 홈페이지에서 제공합니다. 구글 카드보드 전용 어플리케이션을 만드는데 도움이 되는 강력한 기능들을 제공합니다. 그 중에서 헤드트래킹을 마우스를 구현하기 위해선 GvrEditorEmulator, GvrEventSystem 그리고 GvrReticlePointer Prefab을 사용합니다.
 * Prefab이란, 유니티의 핵심 기능 중 하나로써, 게임 오브젝트를 하나의 틀로 만들어 원하는 대로 인스턴스화 할 수 있도록 만드는 asset의 일종입니다.
 
-![카드보드 SDK](https://lh3.googleusercontent.com/cijXjUhv-I2wWKSIGuNZ-62x99kjGTk2HMGFkHUHmTabMFIibi88dww5WY8V0RbAl11q5xTATJX_qBs=w1920-h917-rw)
+![카드보드 SDK](https://drive.google.com/uc?id=0B5PRYtl1CwL9eVV2cVBRQnduR1k)
 
 1. GvrEventSystem: 키보드, 마우스, 터치 및 사용자의 입력에 따라 응용 프로그램의 오브젝트에 이벤트를 보내는 방법.
 
@@ -136,13 +136,13 @@ Google Cardboard SDK
 
 #### 적용방법
 
-![SDK 적용](https://lh4.googleusercontent.com/PFqWSm3A5dLMydjstEPE0vGEVLdOcWixRLMhgNIQwikiDd5WtI40egv0tJHWdLFEv15yKL20KgBOEmU=w1920-h917)
+![SDK 적용](https://drive.google.com/uc?id=0B5PRYtl1CwL9TDR1bzVqVEZnM2s)
 
 헤드트래킹 컨트롤 방식을 적용하고 싶은 Scene에, 3가지 Prefab을 드래그-드랍으로 넣어주면, 간단하게 적용할 수 있다. 유의해야할 점은 EventSystem과 EditorEmulator는 백그라운드에서 작동하기 때문에 최상위 hierarchy에 적용을 하는 것입니다.. ReticlePointer는 항상 사용자의 시점을 따라다녀야 하기 때문에 Main Camera를 상속받을 수 있도록 하위 hierarchy에 적용합니다.
 
 #### 결과
 
-![](https://lh4.googleusercontent.com/5-epZyU4toI9po7vpnKn35ZtIvAdfpcOsDomFHWg1Qd_wkiJd-7eWau0AyeyZKwAfzEDYkWXA37bPfY=w1920-h917-rw)
+![](https://drive.google.com/uc?id=0B5PRYtl1CwL9MENHMjh2S3JKZTA)
 
 * GvrEditorEmulator로 시험 화면에서 마우스를 사용하여 머리의 움직임을 구현합니다.
 * GvrEventSystem로 커서의 움직임과 각종 InputMudule의 사용을 관리합니다.
@@ -306,21 +306,21 @@ void Update()
 
 __1. 원하는 음료제작 교육을 선택__  
 
-![](https://lh6.googleusercontent.com/2Rmnn_z8DJIhHV5o0ITtCqC7G70-LplWlZEZd5W3cFqtsX3DYuOL7rpAoAkvVWqNyYp4gvykt4J6b_U=w1920-h917-rw)
+![](https://drive.google.com/uc?id=0B5PRYtl1CwL9OFMwTTE3a3BFU2s)
 
 __2. 특정 음료의 모든 제조 과정을 Step-by-Step 한 단계씩 구현__
 
-![](https://lh6.googleusercontent.com/aBKfjMi7yBNf8-Ga8dVcvIFwYjCyahruHl181SjeNemNuvNu5Y0E-yM41PdGSmi8USheSpJ-HVf6ID0=w1920-h917-rw)
+![](https://drive.google.com/uc?id=0B5PRYtl1CwL9MWpScmJ3MWY1ZTg)
 
 __3. 사용자는 다음 Step으로 넘어가기 위해 올바른 제조 순서를 선택__  
 __4. 선택에 따라 다른 공간으로 이동하거나, 해당 Step의 디테일한 행동을 보여주는 영상 재생__  
 __5. 사용자의 선택을 돕는 음성과 자막으로 된 교육용 가이드라인 제공__
 
-![](https://lh6.googleusercontent.com/047OCl4zqIRNu8qkjC7S3GyfJjEO7DQAlCZkG1CgNWyLQbihgeHrlH5rbH5cIG3fRjL6AZFKZxacUP0=w958-h893-rw)
+![](https://drive.google.com/uc?id=0B5PRYtl1CwL9c1draldKeGFWeWs)
 
 6. 추가적인 설명과 유의사항은 팝업창으로 표시
 
-![](https://lh6.googleusercontent.com/I-io9NO-f-HHF_d8z3hNL0jRbxBDXA27apzzTc__uvADEq-QOUifL4ZzrW8cB5Hsfw4SyHdDrTCM1fA=w1920-h917-rw)
+![](https://drive.google.com/uc?id=0B5PRYtl1CwL9UzJDUFp6VVgzN28)
 
 음료제조 교육은 위에서 볼 수 있는 핵심 알고리즘들의 반복입니다.
   - Sphere에 히즈빈스 매장을 배경으로 한 가상공간을 구현
@@ -431,7 +431,7 @@ __(움짤첨부)__
 * Front-end: Unity3D
 * Back-end: YouTube API + WebGL
 
-![시스템 개요도](https://lh5.googleusercontent.com/HaIS-U2cTQ2mDoYzz8Emd2kwCIg0ZY8eskAASrfN8mgeHl4z7lzziKTSseGhYELjqjkY3e_grLl0EQw=w1920-h917-rw)
+![시스템 개요도](https://drive.google.com/uc?id=0B5PRYtl1CwL9OGVNWGVXOUZNelk)
 
 각 모듈의 데이터 상호작용은 위의 시스템 구성도로 표현할 수 있습니다.
 
@@ -445,7 +445,7 @@ __(움짤첨부)__
 
 ![기대효과 도표](https://drive.google.com/uc?id=0B5PRYtl1CwL9a1dyQTRuS3NwRm8)
 
-프로젝트가 가져다 줄 포인트는
+__프로젝트가 가져다 줄 포인트는__
 
 1. 기술적 측면  
 가상현실을 사용하는 직무교육이라는 점에서 몰입도, 현장감, 제약 없는 교육환경을 제공합니다.
