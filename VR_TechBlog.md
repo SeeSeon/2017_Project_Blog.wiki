@@ -443,7 +443,7 @@ __(움짤첨부)__
 
 ### 기대효과
 
-![기대효과 도표](https://lh6.googleusercontent.com/l4JjVG4S_iHyaFkrPzlJM4fFhpSwcp1XxaNNwn86dt00Pw4yV1HcFRt9JXk5QJyaUKrBXh3MIfgWfAk=w1920-h917)
+![기대효과 도표](https://drive.google.com/uc?id=0B5PRYtl1CwL9a1dyQTRuS3NwRm8)
 
 프로젝트가 가져다 줄 포인트는
 
