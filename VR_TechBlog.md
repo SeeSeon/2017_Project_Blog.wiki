@@ -108,9 +108,50 @@ Unity 3D에는 user의 눈 역할을 하는 카메라가 있습니다. 이 카�
 ![](https://drive.google.com/uc?id=0ByulzJ8fp_0lbjhOeGlobWYtVTg)
 ![](https://drive.google.com/uc?id=0ByulzJ8fp_0lQ1QyTW1TWno4bUU)
 ![](https://drive.google.com/uc?id=0ByulzJ8fp_0lVlVRb2lENUNXRk0)
-![](https://drive.google.com/uc?id=0ByulzJ8fp_0lenR1aF9KdHpYZ2c)
 ![](https://drive.google.com/uc?id=0ByulzJ8fp_0lallUNWNpdzkza28)
 ![](https://drive.google.com/uc?id=0ByulzJ8fp_0lU1RWdW9xTWdfNWs)
+
+```
+Shader "VRSphere"
+{
+	Properties
+	{
+		_MainTex ("Texture", 2D) = "white" {}
+	}
+	SubShader
+	{
+		Tags { "RenderType"="Opaque" }
+		LOD 100
+
+		Cull front
+
+		Pass
+		{
+			CGPROGRAM
+			#pragma vertex vert
+			#pragma fragment frag
+			// make fog work
+			#pragma multi_compile_fog
+			
+			#include "UnityCG.cginc"
+
+			struct appdata
+			{
+				float4 vertex : POSITION;
+				float2 uv : TEXCOORD0;
+			};
+
+			struct v2f
+			{
+				float2 uv : TEXCOORD0;
+				UNITY_FOG_COORDS(1)
+				float4 vertex : SV_POSITION;
+			};
+
+			sampler2D _MainTex;
+			float4 _MainTex_ST;
+```
+
 ![](https://drive.google.com/uc?id=0ByulzJ8fp_0lRWFfbjBWWUI3eGc)
 ![](https://drive.google.com/uc?id=0ByulzJ8fp_0lVzJVbFFDM2pLODg)
 
