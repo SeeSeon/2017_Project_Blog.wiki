@@ -105,6 +105,15 @@ Unity 3D에는 user의 눈 역할을 하는 카메라가 있습니다. 이 카�
 
 #### In Unity
 
+![](https://drive.google.com/uc?id=0ByulzJ8fp_0lbjhOeGlobWYtVTg)
+![](https://drive.google.com/uc?id=0ByulzJ8fp_0lQ1QyTW1TWno4bUU)
+![](https://drive.google.com/uc?id=0ByulzJ8fp_0lVlVRb2lENUNXRk0)
+![](https://drive.google.com/uc?id=0ByulzJ8fp_0lenR1aF9KdHpYZ2c)
+![](https://drive.google.com/uc?id=0ByulzJ8fp_0lallUNWNpdzkza28)
+![](https://drive.google.com/uc?id=0ByulzJ8fp_0lU1RWdW9xTWdfNWs)
+![](https://drive.google.com/uc?id=0ByulzJ8fp_0lRWFfbjBWWUI3eGc)
+![](https://drive.google.com/uc?id=0ByulzJ8fp_0lVzJVbFFDM2pLODg)
+
 1.	좌측 상단 Hierarchy 창에서 마우스 오른쪽 버튼 클릭, 3D Object -> Sphere 메뉴를 눌러 구를 생성
 2.	좌측 하단 Assets 창에서 마우스 오른쪽 버튼 클릭, Create -> Material (물체에 입힐 옷의 껍데기로 이해) 를 생성한 후 그것에 360도 카메라로 찍은 이미지를 씌운다. (옷의 껍데기에 패턴을 덮는다고 이해하면 쉽다.)
 
