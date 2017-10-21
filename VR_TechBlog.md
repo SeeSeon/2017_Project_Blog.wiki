@@ -252,7 +252,6 @@ using UnityEngine.SceneManagement;
 public class Progress_0_1 : MonoBehaviour
 {
     private bool gazedAt = false;
-    private float gazedTime = 2.0f;
     private float timer = 0.0f;
     private Slider slider = null;
 
@@ -281,7 +280,7 @@ public class Progress_0_1 : MonoBehaviour
           timer = 0.0f;
         }
 
-        slider.value = timer / gazedTime;
+        slider.value = timer / 2.0f;
     }
 
   public void PointerEnter()
