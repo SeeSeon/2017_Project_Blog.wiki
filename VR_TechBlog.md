@@ -87,6 +87,7 @@ Unity로 개발한 저희 어플은 다음의 컨텐츠들을 제공하며 VR �
 Unity 3D에는 user의 눈 역할을 하는 카메라가 있습니다. 이 카메라를 통해 사용자는 3D로 구성된 공간 어디든 볼 수 있습니다. 우리는 그 카메라를 적절하게 이용해 히즈빈스 업무현장 또한 360도로 생생하게 담아냈습니다. 어떻게 이것이 가능할까요?
 
 ![](https://drive.google.com/uc?id=0ByulzJ8fp_0lZGhjeGd0VzVDMDA)
+![](https://drive.google.com/uc?id=0ByulzJ8fp_0lTUo1WmFBT3B5Vkk)
 ![](https://drive.google.com/uc?id=0ByulzJ8fp_0ld3dTa1J1OWRRMTQ)
 #### Basic idea
 바로, 모든 각도에서 이미지가 보이게 하는 것. 이것이 key point입니다.
