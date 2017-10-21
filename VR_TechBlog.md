@@ -229,7 +229,11 @@ Shader "VRSphere"
 
 ### 4. 가상공간 Scene 전환
 
-지금까지 우리는 Unity 내에서 Object를 생성하는 방법을 살펴보았습니다.  
+지금까지 우리는 Unity로 가상공간을 띄우고, 그 가상공간 안에서 상호작용할 수 있는 물체를 띄우는 방법과 가상공간 안에서 헤드트레킹을 통한 컨트롤이 가능하도록 구현하는 것에 대해 살펴보았습니다. 
+
+다음으로 살펴볼 프로젝트의 핵심 알고리즘 그 세번째는 'Scene 전환 기능' 입니다.
+
+기능의 
 이제는 방금까지의 슬라이더 Object를 기준으로 해서 다음 장면으로 넘어가기 위한 스크립트를 살펴보겠습니다.
 
 ```
@@ -252,7 +256,6 @@ public class Progress_0_1 : MonoBehaviour
     {
       slider = GetComponent<Slider>();
       slider.value = 0;
-      //slide = GameObject.Find("Popup_Slider").GetComponent<Slider>();
      }
 
     void Update()
@@ -278,14 +281,11 @@ public class Progress_0_1 : MonoBehaviour
   public void PointerEnter()
     {
         gazedAt = true;
-        //Debug.Log("Hello");
-
     }
 
     public void PointerExit()
     {
         gazedAt = false;
-        //Debug.Log("Bye");
     }
 }
  ```
