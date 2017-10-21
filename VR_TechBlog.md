@@ -254,6 +254,7 @@ public class Progress_0_1 : MonoBehaviour
     private bool gazedAt = false;
     private float timer = 0.0f;
     private Slider slider = null;
+    private float gazedTime = 2.0f;
 
     public Slider slide;
 
@@ -280,7 +281,7 @@ public class Progress_0_1 : MonoBehaviour
           timer = 0.0f;
         }
 
-        slider.value = timer / 2.0f;
+        slider.value = timer / gazedTime;
     }
 
   public void PointerEnter()
@@ -319,7 +320,6 @@ void Update()
 저희는 여기에 PointerEnter함수와 PointerExit함수를 추가해주었는데요, PointerEnter 함수는 특정 object를 바라보면 실행되며 PointerExit 함수는 특정 object에서 다른 곳으로 시점을 옮길 때 실행됩니다. 이 두 함수를 이용해, 슬라이더를 보고 있을 때는 gazedAt이라는 변수를 true로, 다른 곳을 보고 있을 때는 false로 설정하도록 합니다. 
 
 ```
-
 public void PointerEnter()
     {
         gazedAt = true;
@@ -329,7 +329,6 @@ public void PointerEnter()
     {
         gazedAt = false;
     }
-
 ```
 
 
@@ -366,8 +365,8 @@ void Update()
     }
  ```
 
-다음으로 `update` 함수 안에는 if문을 활용한 조건문이 있습니다. `GazedAt`이 참이면, 타이머가 돌아가고, 거기에서 슬라이더의 value 값이 1이상일 때, `SceneManager.LoadScene(1);` 함수가 실행이 됩니다.  
-이 함수는 화면을 다음 화면으로 넘겨준다는 의미입니다.그리고 타이머는 다시 0으로 초기화를 해주고 조건문을 빠져 나옵니다. 슬라이더 게이지가 차는 시간은 `slider.value = timer / gazedTime` 에서 만들어 집니다. 만약 GazedTime을 몇 초로 정의하는 가에 따라서 화면이 전환되는데 까지 시간이 결정이 됩니다.
+다음으로 `update` 함수 안에는 if문을 활용한 조건문이 있습니다. `GazedAt`이 참이면, 타이머가 돌아가고, 거기에서 슬라이더의 value 값이 1이상일 때, `SceneManager.LoadScene(5);` 함수가 실행이 됩니다.  
+이 함수가 바로 화면으로 넘겨주는 함수입니다. 그리고 타이머는 다시 0으로 초기화를 해주고 조건문을 빠져 나옵니다. 슬라이더 게이지가 차는 시간은 `slider.value = timer / gazedTime` 에서 만들어 집니다. 만약 GazedTime을 몇 초로 정의하는 가에 따라서 화면이 전환되는데 까지 시간이 결정이 됩니다.
 
 ***
 
