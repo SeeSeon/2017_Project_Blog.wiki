@@ -403,7 +403,7 @@ Test가 이뤄지는 알고리즘은 다음과 같습니다.
 이런 방식으로 스크립트 어느 곳에서든 접근이 가능하게 해줍니다. 이렇게 저장된 결과를 토대로 어느 script에서든 결과 값을 불러와 사용할 수 있게 됩니다.
 
 #### 결과는? <br>
-__(움짤첨부)__
+![](https://s3.ap-northeast-2.amazonaws.com/hisbeans-vr/Complain_1+(Final_revised).mp4)
 
 ***
 
