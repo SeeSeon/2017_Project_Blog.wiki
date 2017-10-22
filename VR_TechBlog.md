@@ -119,6 +119,8 @@ Unity 3D에는 user의 눈 역할을 하는 카메라가 있습니다. 이 카�
 4. 3d 오브젝트인 구에다 우리가 씌울 스케치북을 적용하기 위해 example Material을 구에다가 드래그 합니다. 그러면, example이 구안에 쏙 들어가는 것을 확인 할 수 있습니다.
 
 ![](https://drive.google.com/uc?id=0ByulzJ8fp_0lU1RWdW9xTWdfNWs)
+5. 다음으로는 오브젝트 구에 inspector를 보시게 되면, shader라는 standard 옵션을 가지고 있는 설정창이 있는 것을 확인 할 수 있습니다. 그리고 그곳에서 VRshpere라는 선택창을 고릅니다. 이것은 우리가 스케치북을 장만하였지만, 그곳에 꾸밀수 있는 기능을 지원해줍니다. VRsphere라는 이름은 저희가 임의로 만들어 준 것입니다.
+
 
 ```
 Shader "VRSphere"
@@ -160,12 +162,11 @@ Shader "VRSphere"
 			sampler2D _MainTex;
 			float4 _MainTex_ST;
 ```
+shader라는 공공의 opensource를 활용하여 스크립트를 작성하여 만들어놓았습니다. 이것은 쉽게 오픈소스로 구할 수 있습니다.  
 
 ![](https://drive.google.com/uc?id=0ByulzJ8fp_0lRWFfbjBWWUI3eGc)
 ![](https://drive.google.com/uc?id=0ByulzJ8fp_0lVzJVbFFDM2pLODg)
-
-1.	좌측 상단 Hierarchy 창에서 마우스 오른쪽 버튼 클릭, 3D Object -> Sphere 메뉴를 눌러 구를 생성
-2.	좌측 하단 Assets 창에서 마우스 오른쪽 버튼 클릭, Create -> Material (물체에 입힐 옷의 껍데기로 이해) 를 생성한 후 그것에 360도 카메라로 찍은 이미지를 씌운다. (옷의 껍데기에 패턴을 덮는다고 이해하면 쉽다.)
+6. 그리고 마지막으로 그릴 수 있는 기능이 추가 되었으면, 그곳에 무엇을 그릴지, 무슨 360영상을 넣을지 선택할 수 있는 select 란을 확인 하실수 있습니다. 그곳에서 사전에 준비한 영상을 씌우면 최종적으로 구영상에 입혀진 360 영상을 볼 수 있습니다. 
 
 ※ 이 때 씌우는 이미지는 반드시 360도 이미지여야 한다.
 ※ 구체의 바깥쪽에 씌워지지 않도록 주의한다(추가적인 코딩 필요)
