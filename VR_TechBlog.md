@@ -371,7 +371,7 @@ void Update()
         {
             timer = 0.0f;
         }
-        slider.value = timer / 2.0f;
+        slider.value = timer / gazedTime;
     }
  ```
 
