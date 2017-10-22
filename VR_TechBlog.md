@@ -107,20 +107,20 @@ Unity 3D에는 user의 눈 역할을 하는 카메라가 있습니다. 이 카�
 
 유니티에서
 ![](https://drive.google.com/uc?id=0ByulzJ8fp_0lbjhOeGlobWYtVTg)
-1. 좌측 상단 Hierarchy 창에서 마우스 오른쪽 버튼 클릭, 3d object 를 들어가서 sphere 메뉴를 눌러 구를 생성합니다.
+1. 좌측 상단 Hierarchy 창에서 마우스 오른쪽 버튼 클릭, `3d object` 를 들어가서 `sphere` 메뉴를 눌러 구를 생성합니다.
 
 ![](https://drive.google.com/uc?id=0ByulzJ8fp_0lQ1QyTW1TWno4bUU)
-2. 그리고 나서 좌측하단 asset 창에서 마우스 오른쪽 버튼 클릭을 하고 나면 create를 Material를 생성합니다.
+2. 그리고 나서 좌측하단 `asset` 창에서 마우스 오른쪽 버튼 클릭을 하고 나면 `create`로 `Material`를 생성합니다.
 
 ![](https://drive.google.com/uc?id=0ByulzJ8fp_0lVlVRb2lENUNXRk0)
-3. 그러면 example이라는 Material이 만들어 진것을 확인 할 수 있습니다. 이것은 2d 또는 3d 오프젝트에 외부적인 색이나 이미지, 그림들을 삽입 할 수있는 스케치북의 역할을 합니다.
+3. 그러면 example이라는 `Material`이 만들어 진것을 확인 할 수 있습니다. 이것은 2d 또는 3d 오프젝트에 외부적인 색이나 이미지, 그림들을 삽입 할 수있는 스케치북의 역할을 합니다.
 
 ![](https://drive.google.com/uc?id=0ByulzJ8fp_0lallUNWNpdzkza28)
 4. 3d 오브젝트인 구에다 우리가 씌울 스케치북을 적용하기 위해 example Material을 구에다가 드래그 합니다. 그러면, example이 구안에 쏙 들어가는 것을 확인 할 수 있습니다.
 
 ![](https://drive.google.com/uc?id=0ByulzJ8fp_0lU1RWdW9xTWdfNWs)
 
-5. 다음으로는 오브젝트 구에 inspector를 보시게 되면, shader라는 standard 옵션을 가지고 있는 설정창이 있는 것을 확인 할 수 있습니다. 그리고 그곳에서 VRshpere라는 선택창을 고릅니다. 이것은 우리가 스케치북을 장만하였지만, 그곳에 꾸밀수 있는 기능을 지원해줍니다. VRsphere라는 이름은 저희가 임의로 만들어 준 것입니다.
+5. 다음으로는 오브젝트 구의 `inspector`를 보시게 되면, `shader`라는 standard 옵션을 가지고 있는 설정창이 있는 것을 확인 할 수 있습니다. 그리고 그곳에서 VRshpere라는 선택창을 고릅니다. 이것은 우리가 스케치북을 장만하였지만, 그곳에 꾸밀수 있는 기능을 지원해줍니다. VRsphere라는 이름은 저희가 임의로 만들어 준 것입니다.
 
 
 ```
