@@ -94,9 +94,8 @@ Unity로 개발한 저희 어플은 다음의 컨텐츠들을 제공하며 VR �
 ### 1. 360도 가상환경 구현
 Unity 3D에는 user의 눈 역할을 하는 카메라가 있습니다. 이 카메라를 통해 사용자는 3D로 구성된 공간 어디든 볼 수 있습니다. 우리는 그 카메라를 적절하게 이용해 히즈빈스 업무현장을 360도로 생생하게 담아냈습니다. 어떻게 이것이 가능할까요?
 
-![](https://drive.google.com/uc?id=0ByulzJ8fp_0lZGhjeGd0VzVDMDA)
-![](https://drive.google.com/uc?id=0ByulzJ8fp_0lTUo1WmFBT3B5Vkk)
-![](https://drive.google.com/uc?id=0ByulzJ8fp_0ld3dTa1J1OWRRMTQ)
+
+
 
 #### Basic idea
 바로, 모든 각도에서 이미지가 보이게 하는 것. 이것이 key point입니다.
@@ -170,6 +169,12 @@ Shader "VRSphere"
 ![](https://drive.google.com/uc?id=0ByulzJ8fp_0lVzJVbFFDM2pLODg)
 
 6. 그리고 마지막으로 그릴 수 있는 기능이 추가 되었으면, 그곳에 무엇을 그릴지, 무슨 360영상을 넣을지 선택할 수 있는 select 란을 확인 하실수 있습니다. 그곳에서 사전에 준비한 영상을 씌우면 최종적으로 구영상에 입혀진 360 영상을 볼 수 있습니다. 
+
+
+![](https://drive.google.com/uc?id=0ByulzJ8fp_0lZGhjeGd0VzVDMDA)
+![](https://drive.google.com/uc?id=0ByulzJ8fp_0lTUo1WmFBT3B5Vkk)
+![](https://drive.google.com/uc?id=0ByulzJ8fp_0ld3dTa1J1OWRRMTQ)
+
 
 ※ 이 때 씌우는 이미지는 반드시 360도 이미지여야 한다.
 ※ 구체의 바깥쪽에 씌워지지 않도록 주의한다(추가적인 코딩 필요)
