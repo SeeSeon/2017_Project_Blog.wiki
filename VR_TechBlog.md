@@ -379,8 +379,6 @@ void Update()
 
 기본적으로 유튜브 영상에는 고유 video ID가 존재합니다. 우리가 흔히 보는 주소창의 위의 빨간 네모칸이 바로 그 영역인데, 이 부분이 기본적으로 제공하는 API와 연동됩니다. 해당 아이디를 unity에 가져와 영상을 받습니다. 받은 영상은 구체에 씌워지고 360도로 보여지게 됩니다.
 
-#### 결과
-(움짤 첨부) <br>
 +추가) 사용한 ASSET ROADMAP - https://trello.com/b/EqCskgOe/youtube-plugin-roadmap
 
 ***
@@ -477,7 +475,8 @@ __2. 퀴즈의 결과는 어떻게 저장되는가?__
 이런 방식으로 스크립트 어느 곳에서든 접근이 가능하게 해줍니다. 이렇게 저장된 결과를 토대로 어느 script에서든 결과 값을 불러와 사용할 수 있게 됩니다.
 
 #### 결과
-![](https://drive.google.com/uc?id=0B_PVaLyldp7wNHR6eGtESnlJSWc)<br>
+![quiz](https://drive.google.com/uc?id=0B_PVaLyldp7wOXYxWk14RjJULWc)
+<br>
 
 ***
 
