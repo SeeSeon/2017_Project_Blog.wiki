@@ -477,7 +477,7 @@ __2. 퀴즈의 결과는 어떻게 저장되는가?__
 이런 방식으로 스크립트 어느 곳에서든 접근이 가능하게 해줍니다. 이렇게 저장된 결과를 토대로 어느 script에서든 결과 값을 불러와 사용할 수 있게 됩니다.
 
 #### 결과
-![](https://drive.google.com/a/handong.edu/file/d/0B_PVaLyldp7wNHR6eGtESnlJSWc/view?usp=sharing)<br>
+![](https://drive.google.com/uc?id=0B_PVaLyldp7wNHR6eGtESnlJSWc)<br>
 
 ***
 
