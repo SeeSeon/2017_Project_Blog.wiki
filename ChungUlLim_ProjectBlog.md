@@ -1,6 +1,8 @@
 # 앱 설치 없이도 PUSH 알림을 받을 수 있다9?!
 ## | 진동벨이 필요 없는 카페 주문 완료 알림 시스템
 
+***
+
 **목차**
 1. 서론 | 청각장애인 분들이 겪는 카페 이용의 어려움
 2. 본론 | 해결의 실마리  
@@ -17,7 +19,12 @@
    3) 기대되는 효과  
    4) 한계  
 
+***
+
 ## [ 1.서론 | 청각장애인 분들이 겪는 카페 이용의 어려움 ]
+
+***
+
 ## [ 2.본론 | 해결의 실마리 ]
 ### 1) PWA란?  
 ### 2) PWA를 이용한 카페 주문 완료 시스템  
@@ -113,14 +120,30 @@
 >>
 >>**셋째 역할은, 클라이언트의 웹 브라우저(단말기)로 푸시 알림을 보냅니다.**  
 >>
->>아래 코드는 프로젝트에서 사용하는 web push 관련된 서버 측 코드 중 일부입니다. 아래 쪽에 web Push.sendNotification 함수는 특정 클라이언트의 웹 브라우저(단말기)에 푸시 알림을 보내는 역할을 합니다. 이 때 함수에 전달되는 것은 보시는 바와 같이push Subscription, payload, options이죠. 먼저 push Subscription은 push 알림을 받을 상대의 구독(Subscription) 객체 값을 가지고 있습니다. 사진 상에는 나와있지 않지만 DB에서 필요한 구독 객체 값을 읽어와서 pushSubscription 객체에 할당하도록 코딩하였습니다. 참고로, 구독 객체를 이용해서 특정 웹 브라우저를 구분할 수 있습니다. 이외에도 사진과 같은 방법으로 payload 및 options 도 함수에 전달할 수 있습니다.  
+>>아래 코드는 프로젝트에서 사용하는 web push 관련된 서버 측 코드 중 일부입니다. 아래 쪽에 web Push.sendNotification 함수는 특정 클라이언트의 웹 브라우저(단말기)에 푸시 알림을 보내는 역할을 합니다. 이 때 함수에 전달되는 것은 보시는 바와 같이 push Subscription, payload, options이죠. 먼저 push Subscription은 push 알림을 받을 상대의 구독(Subscription) 객체 값을 가지고 있습니다. 사진 상에는 나와있지 않지만 DB에서 필요한 구독 객체 값을 읽어와서 pushSubscription 객체에 할당하도록 코딩하였습니다. 참고로, 구독 객체를 이용해서 특정 웹 브라우저를 구분할 수 있습니다. 이외에도 사진과 같은 방법으로 payload 및 options 도 함수에 전달할 수 있습니다.  
 >>
 >>[사진]
 
 >> * **HTTPS 사용을 위한 Letsencrypt CA 인증서 발급 받기**  
+>>
+>>**HTTPS란?**  
+>>HTTPS(Hypertext Transfer Protocol over Secure Socket Layer)는 HTTP 프로토콜에서 보안의 개념이 추가된 프로토콜입니다. 서버와 웹 브라우저 사이의 교환되는 정보를 암호화함으로써, 누군가 고의로 네트워크 상에 오가는 정보를 빼내더라도 HTTPS 프로토콜을 사용하여 암호화되어 있는 정보는 해석할 수 없습니다. HTTPS의 사용으로, 비암호화로 야기되던 보안 이슈는 많이 감소하였습니다.  
+>>
+>>![](https://www.kicassl.com/resources/images/user/sub/img_security_01.jpg)
+>>
+>>**Let’s Encrypt CA 인증서**  
+>>HTTPS를 웹 사이트에 적용하기 위해서는 CA (Certificate Authority)에서 인증서를 받아야 합니다. 공인/사설 인증기관을 통해 인증서를 구매할 수 있습니다. 구매비용이 그리 저렴하지는 않은데, ISRG(Internet Security Research Group)에서 만든 Let’s Encrypt라는 인증 기관을 이용하면 무료로 인증서를 취득하고 갱신할 수 있습니다.  
+>>인증서를 취득하는 자세한 방법은 설명하지 않겠습니다. 다만, Certbot 에이전트를 사용하면 EC2 인스턴스에 쉽게 Let’s encrypt 인증서를 설치할 수 있고 갱신도 할 수 있습니다. 또한, 도메인 주소가 필요하므로 미리 구매해 놓기를 추천합니다. 정상적으로 모든 과정을 마치고 나면, 아래처럼 초록색 자물쇠와 함께 https로 웹 사이트에 접속할 수 있게 됩니다.  
+>>[사진]  
 
 >> * **Notification API & Push API**  
+>> 푸시 알림 서비스는 Notification API와 Push API 이 두 가지 API 구성으로 동작합니다. 이 두 API는 모두 백라운드에서 푸시 메세지 이벤트에 응답하고 이를 응용 프로그램에 전달하는 Service Worker API를 기반으로 구축됩니다.  
+>>
+>>**Notification API**  
+>>Notification API는 단말기에 알림을 띄우는 역할을 합니다. 물론 알림을 띄우기 위해서는 사전에 사용자의 허가가 필요합니다.  
+>>
 
 
+***
 
 ## [ 3.결론 | 가능성과 한계 ]
