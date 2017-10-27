@@ -36,12 +36,11 @@
 >>  
 >>AWS는 Amazon Web Services의 약어로, 아마존은 과금 방식을 통해 클라우드 서버를 사용할 수 있게 해주는 서비스를 제공하고 있습니다. 서비스 중에, ‘프리티어’라고 해서 1년간 매월 750시간까지 EC2 t2.micro 인스턴스를 사용할 수 있게 해주는 서비스가 있습니다. 여기서 인스턴스란 서버를 말하며 한달 내내 서버를 돌려도 750시간이 되지 않으니, 사실상 무료로 서비스를 이용하게 해주는 것이죠. AWS에 가입만 하면 프리티어의 대상이 됩니다.  
 
-[사진]
-![](https://drive.google.com/drive/folders/0B1_gPuiVJb9Eb0lmLXZRNXU1RFU)
+![](https://drive.google.com/uc?id=0B1_gPuiVJb9ER2g4cWdPTUF1QTA)
 
 >>EC2 인스턴스를 생성할 때, Ubuntu, Red Hat, Amazon Linux 등의 선택지 중에 하나를 고르게 되는데 저희 시스템에는 Amazon Linux가 사용되었습니다. 인스턴스의 자세한 성능이나 생성 방법에 대해서는 생략하고, 중요하다고 생각되는 ‘보안그룹 설정’과 ‘키 페어’에 대해서만 간략하게 설명하도록 하겠습니다.
 
-[사진]
+![](https://drive.google.com/uc?id=0B1_gPuiVJb9ESmQ1VElRNGh6OU0)
 
 >> **보안그룹 설정**  
 >>
