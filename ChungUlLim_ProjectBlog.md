@@ -36,17 +36,17 @@
 >  
 >AWS는 Amazon Web Services의 약어로, 아마존은 과금 방식을 통해 클라우드 서버를 사용할 수 있게 해주는 서비스를 제공하고 있습니다. 서비스 중에, ‘프리티어’라고 해서 1년간 매월 750시간까지 EC2 t2.micro 인스턴스를 사용할 수 있게 해주는 서비스가 있습니다. 여기서 인스턴스란 서버를 말하며 한달 내내 서버를 돌려도 750시간이 되지 않으니, 사실상 무료로 서비스를 이용하게 해주는 것이죠. AWS에 가입만 하면 프리티어의 대상이 됩니다.  
 
-![](https://drive.google.com/uc?id=0B1_gPuiVJb9ER2g4cWdPTUF1QTA)
+>![](https://drive.google.com/uc?id=0B1_gPuiVJb9ER2g4cWdPTUF1QTA)
 
 >EC2 인스턴스를 생성할 때, Ubuntu, Red Hat, Amazon Linux 등의 선택지 중에 하나를 고르게 되는데 저희 시스템에는 Amazon Linux가 사용되었습니다. 인스턴스의 자세한 성능이나 생성 방법에 대해서는 생략하고, 중요하다고 생각되는 ‘보안그룹 설정’과 ‘키 페어’에 대해서만 간략하게 설명하도록 하겠습니다.
 
-![](https://drive.google.com/uc?id=0B1_gPuiVJb9ESmQ1VElRNGh6OU0)
+>![](https://drive.google.com/uc?id=0B1_gPuiVJb9ESmQ1VElRNGh6OU0)
 
 > **보안그룹 설정**  
 >
 >먼저 보안 그룹(Security Group)은 간단하게 말해서 네트워크 정책에 따른 보안을 설정해 주는 개념입니다. 어떤 형태의 데이터를, 어느 길을 통해 받아들이고 내보낼 것인지에 대한 설정을 한다고 보시면 됩니다.
 
-![](https://drive.google.com/uc?id=0B1_gPuiVJb9EQ3kwWmRfNWhEc0k)
+>![](https://drive.google.com/uc?id=0B1_gPuiVJb9EQ3kwWmRfNWhEc0k)
 
 >위의 사진은 저희 EC2 인스턴스의 보안 그룹 설정 상태입니다. 매 항목을 자세히 설명하기에는 네트워크 관련 지식이 필요하기 때문에 간단한 부분만 설명하도록 하겠습니다. 먼저 ‘소스’ 항목은 어디로부터 오는 데이터를 허용할 것인지를 정합니다. 일종의 IP를 지정해줄 수 있는데, 사진의 형태는 Anywhere을 의미하여 어느 곳에서 오는 데이터인지에 상관 없이 허용할 수 있음을 뜻합니다. ‘포트 범위’는 일종의 문이라고 볼 수 있습니다. 예를 들어, SSH(Secure Shell, 네트워크 보안 도구 중 하나로 원격 접속을 안전하게 할 수 있게 해주는 프로토콜) 유형은 Putty 등의 프로그램을 사용하여 리눅스 계열의 서버를 원격 제어하기 위해 필요한 방식인데, 해당 유형은 22번 포트를 통해서만 접근할 수 있는 것입니다. 이와 유사한 방식으로, 80번 포트와 443번 포트는 해당 인스턴스를 웹 서버로 사용하기 위해서, 22번은 SSH사용을 위해, 27017번은 MongoDB 사용을 위해, 3306번은 MySQL 사용을 위해, 그리고 3000번은 뒤에 설명할 Node.js 서버 사용을 위해 설정한 것입니다.
 >
@@ -62,6 +62,9 @@
 >![](https://i.stack.imgur.com/SluiM.png)
 >
 >이처럼 값을 대조하는 간단한 방식으로 이루어집니다. 유의하실 점은 최초에 Private Key를 다운로드 받게 되면 .pem 형식의 파일을 얻을 수 있는데, 이 파일을 그대로 사용할 수 는 없고 puttygen과 같은 프로그램을 사용해서 .ppk 형태의 파일을 얻어내어 사용해야 합니다.
+
+
+>***
 
 
 > * **Node.js Server**  
@@ -125,6 +128,8 @@
 >![](https://drive.google.com/uc?id=0B1_gPuiVJb9EbFlaNzdheWM2V3M)
 
 
+>***
+
 > * **HTTPS 사용을 위한 Letsencrypt CA 인증서 발급 받기**  
 >
 >**HTTPS란?**  
@@ -137,6 +142,8 @@
 >인증서를 취득하는 자세한 방법은 설명하지 않겠습니다. 다만, Certbot 에이전트를 사용하면 EC2 인스턴스에 쉽게 Let’s encrypt 인증서를 설치할 수 있고 갱신도 할 수 있습니다. 또한, 도메인 주소가 필요하므로 미리 구매해 놓기를 추천합니다. 정상적으로 모든 과정을 마치고 나면, 아래처럼 초록색 자물쇠와 함께 https로 웹 사이트에 접속할 수 있게 됩니다.  
 >![](https://drive.google.com/uc?id=0B1_gPuiVJb9EVUM4V3p1VHI3UkU)  
 
+
+>***
 
 > * **Notification API & Push API**  
 >
@@ -155,12 +162,12 @@
 >>아래 코드는 사용자가 알림을 클릭하였을 때, 서비스워커가 클릭 이벤트에 반응하여 동작하는 코드입니다. 이벤트 리스너는  클릭한 action에 따라 알림을 끌 수 도 있고 혹은 특정 웹 사이트로 이동할 수 도 있습니다.  
 >>![](https://drive.google.com/uc?id=0B1_gPuiVJb9EZVRBOGpaeWZiaTA)  
 >
->>**Push API**
+>>**Push API**  
 >>웹 페이지가 열려 있지 않은 경우에, 사용자의 단말기에 알림을 띄우기 위해서는 Push API를 사용해야 합니다. Push API가 사용자의 웹 브라우저에 푸시 메시지를 보내면, Service Worker가 그 메시지를 받고 그 다음 Notification API는 알림을 화면에 띄우게 되는 것입니다.  
 >>
->>**구독 객체**
+>>**구독 객체**  
 >>Push API가 특정 웹 브라우저에게 푸시 메시지를 보내기 위해서는 각 브라우저를 구분할 수 있는 어떤 것이 필요합니다. 이 때 사용하는 것이 구독(Subscription) 객체입니다. 앞서, Notification API에서 사용자가 알림을 허용하면, 각 웹 브라우저의 자체적인 푸시 서비스에 웹 브라우저가 등록됩니다. 그리고 이어서 사용자 웹 브라우저의 endpoint URL과 public key가 포함된 특수한 객체가 만들어지는데, 이것이 곧 구독 객체이며 아래의 형태와 같습니다.  
->[코드]
+>[코드]  
 >>푸시 메시지를 받을 사용자는 public key로 암호화된 endpoint URL을 보고 알 수 있습니다. 이 endpoint URL에 있는 식별자는 암호화 되어 있기 때문에 봐도 이해할 수가 없으며, 고정적이지 않기 때문에 제 3자가 사용자를 추적할 수도 없습니다. 애초에 Service Worker와 함께 동작하기 때문에 HTTPS 사용하는 웹 사이트에서만 동작이 가능하고, 따라서 서버와 푸시 서비스 간의 통신 채널과 푸시 서비스와 사용자 간의  통신 채널은 안전합니다.  
 >>서버로부터 푸시 메시지를 받게 되면, 사용자의 웹 브라우저의 백그라운드에서 동작하는 서비스 워커는 이에 반응하여 동작합니다. 아래는 push 이벤트에 반응하여 동작하는 이벤트 리스너 코드입니다. 서비스 워커가 push 이벤트를 인식하면, showNotification 함수가 동작하여 알림을 화면에 띄웁니다.  
 >>![](https://drive.google.com/uc?id=0B1_gPuiVJb9ERElFMUZzZVVXSkE)  
