@@ -92,13 +92,13 @@
 >**서버측**  
 >아래 사진은 서버 측에서, 라우팅을 부분에 관련된 코드 중 일부를 가져온 것입니다. 이번에도 역시 빨간 박스를 살펴보도록 하겠습니다. 여기서 app은 노드 서버 자신을 의미합니다. 점 뒤의 post는 app에 post방식으로 들어온 데이터들을 다루겠다는 것을 의미합니다. 첫번째 파라미터를 보면, 앞서 클라이언트 측에서 데이터를 보낼 때 기억해 두시라 한 부분과 일치함을 알 수 있습니다. 두번째 파라미터는 조건에 맞는 데이터가 전달되면 실행될 함수를 말합니다. 여기까지 정리하면, 아래의 코드는 노드 서버에 post방식으로 전달된 데이터 중에 /process/addSubscription의 꼬리표를 가진 것이 있다면 user.addSubscription 함수를 실행하라는 것이 됩니다. 이와 유사한 방법으로 다른 데이터들도 라우팅 처리하여 적절한 함수를 실행하게 만들 수 있습니다.  
 >
->![](https://drive.google.com/open?id=0B1_gPuiVJb9EcEJmM0VPZmdHXzQ)
+>![](https://drive.google.com/uc?id=0B1_gPuiVJb9EcEJmM0VPZmdHXzQ)
 >
 >**둘째 역할은, 인스턴스에 설치된 DB와 연동하여 관련 작업을 처리합니다.**  
 >
 >노드는 MongoDB나 MySQL 같은 데이터베이스와 연동되어 사용될 수 있습니다. NPM을 통해 적합한 모듈을 다운받아 사용하시면 됩니다. 저희 프로젝트의 경우에는 MongoDB를 사용했습니다.
 >
->![](https://www.google.co.kr/url?sa=i&rct=j&q=&esrc=s&source=images&cd=&cad=rja&uact=8&ved=0ahUKEwiOvJS0lY_XAhUBvpQKHYuNAPMQjRwIBw&url=https%3A%2F%2Fblog.serverdensity.com%2Fmongodb%2F&psig=AOvVaw3G2tZjXi6SMnv-gg24rwm7&ust=1509137327380191)
+>![](https://drive.google.com/uc?id=0B1_gPuiVJb9EMDRzT0kycHc1M0k)
 >
 >MongoDB는 관계형 데이터베이스가 아닌 NoSQL(Not Only SQL) 데이터베이스입니다. 데이터의 구성은 총 3가지로, database, collection, document입니다. Database는 말 그대로 최상위층에 있는 데이터베이스를 의미합니다. Collection은 document의 컨테이너 개념으로 table과 유사하다고 볼 수 있습니다. 마지막으로 document에는 JSON(JavaScript Object Notation)의 형태로 데이터를 저장할 수 있습니다.  
 >
@@ -139,6 +139,7 @@
 
 
 > * **Notification API & Push API**  
+>
 > 푸시 알림 서비스는 Notification API와 Push API 이 두 가지 API 구성으로 동작합니다. 이 두 API는 모두 백라운드에서 푸시 메세지 이벤트에 응답하고 이를 응용 프로그램에 전달하는 Service Worker API를 기반으로 구축됩니다.  
 >
 >**Notification API**  
