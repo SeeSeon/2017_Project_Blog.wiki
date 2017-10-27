@@ -147,7 +147,27 @@
 >>
 >>**허가 요청**  
 >>아래는 requestPermission 함수를 호출하여 사용자에게 알림 허용 팝업창을 띄우는 코드입니다. 사용자가 웹 사이트에 접속하면 웹 브라우저는 팝업창을 띄우고, 사용자의 응답이 웹 브라우저에 저장됩니다. 사용자가 알림을 허용한 상태에서만 알림을 표시할 수 있습니다.  
-
+>>![](https://drive.google.com/uc?id=0B1_gPuiVJb9ESEZ1VzRkcVNXSG8)
+>>
+>>**알림 표시**
+>>아래는 showNotification 함수를 호출하여 단말기에 알림을 호출하는 코드입니다. 호출되는 알림에 대해 옵션을 설정할 수 도 있고, Interaction API를 추가로 사용하면 Service Worker와 상호작용하여 사용자가 알림을 본 후에 취하는 행동에 따른 action 처리도 할 수 있습니다.  
+>>![](https://drive.google.com/uc?id=0B1_gPuiVJb9ETHhwa2tPNTlwM1E)  
+>>아래 코드는 사용자가 알림을 클릭하였을 때, 서비스워커가 클릭 이벤트에 반응하여 동작하는 코드입니다. 이벤트 리스너는  클릭한 action에 따라 알림을 끌 수 도 있고 혹은 특정 웹 사이트로 이동할 수 도 있습니다.  
+>>![](https://drive.google.com/uc?id=0B1_gPuiVJb9EZVRBOGpaeWZiaTA)  
+>
+>>**Push API**
+>>웹 페이지가 열려 있지 않은 경우에, 사용자의 단말기에 알림을 띄우기 위해서는 Push API를 사용해야 합니다. Push API가 사용자의 웹 브라우저에 푸시 메시지를 보내면, Service Worker가 그 메시지를 받고 그 다음 Notification API는 알림을 화면에 띄우게 되는 것입니다.  
+>>
+>>**구독 객체**
+>>Push API가 특정 웹 브라우저에게 푸시 메시지를 보내기 위해서는 각 브라우저를 구분할 수 있는 어떤 것이 필요합니다. 이 때 사용하는 것이 구독(Subscription) 객체입니다. 앞서, Notification API에서 사용자가 알림을 허용하면, 각 웹 브라우저의 자체적인 푸시 서비스에 웹 브라우저가 등록됩니다. 그리고 이어서 사용자 웹 브라우저의 endpoint URL과 public key가 포함된 특수한 객체가 만들어지는데, 이것이 곧 구독 객체이며 아래의 형태와 같습니다.  
+>[코드]
+>>푸시 메시지를 받을 사용자는 public key로 암호화된 endpoint URL을 보고 알 수 있습니다. 이 endpoint URL에 있는 식별자는 암호화 되어 있기 때문에 봐도 이해할 수가 없으며, 고정적이지 않기 때문에 제 3자가 사용자를 추적할 수도 없습니다. 애초에 Service Worker와 함께 동작하기 때문에 HTTPS 사용하는 웹 사이트에서만 동작이 가능하고, 따라서 서버와 푸시 서비스 간의 통신 채널과 푸시 서비스와 사용자 간의  통신 채널은 안전합니다.  
+>>서버로부터 푸시 메시지를 받게 되면, 사용자의 웹 브라우저의 백그라운드에서 동작하는 서비스 워커는 이에 반응하여 동작합니다. 아래는 push 이벤트에 반응하여 동작하는 이벤트 리스너 코드입니다. 서비스 워커가 push 이벤트를 인식하면, showNotification 함수가 동작하여 알림을 화면에 띄웁니다.  
+>>![](https://drive.google.com/uc?id=0B1_gPuiVJb9ERElFMUZzZVVXSkE)  
+>
+>>**푸시 서비스 프로세스**  
+>>결국, 서비스 워커와 Notification API, 그리고 Push API를 이용한 푸시 메시지를 보내고 받고 알림을 표시하는 프로세스는 아래의 그림과 같습니다.  
+>>![](https://drive.google.com/uc?id=0B1_gPuiVJb9EeE1fcFlpRWxzalE)
 
 
 ***
