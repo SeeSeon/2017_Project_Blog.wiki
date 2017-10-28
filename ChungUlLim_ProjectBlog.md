@@ -129,7 +129,7 @@
 >
 >**셋째 역할은, 클라이언트의 웹 브라우저(단말기)로 푸시 알림을 보냅니다.**  
 >
->아래 코드는 프로젝트에서 사용하는 web push 관련된 서버 측 코드 중 일부입니다. 아래 쪽에 webPush.sendNotification 함수는 특정 클라이언트의 웹 브라우저(단말기)에 푸시 알림을 보내는 역할을 합니다. 이 때 함수에 전달되는 것은 보시는 바와 같이 push Subscription, payload, options이죠. 먼저 pushSubscription은 push 알림을 받을 상대의 구독(Subscription) 객체 값을 가지고 있습니다. 사진 상에는 나와있지 않지만 DB에서 필요한 구독 객체 값을 읽어와서 pushSubscription 객체에 할당하도록 코딩하였습니다. 참고로, 구독 객체를 이용해서 특정 웹 브라우저를 구분할 수 있습니다. 이외에도 사진과 같은 방법으로 payload 및 options 도 함수에 전달할 수 있습니다.  
+>아래 코드는 프로젝트에서 사용하는 web push 관련된 서버 측 코드 중 일부입니다. 아래 쪽에 webPush.sendNotification 함수는 특정 클라이언트의 웹 브라우저(단말기)에 푸시 알림을 보내는 역할을 합니다. 이 때 함수에 전달되는 것은 보시는 바와 같이 pushSubscription, payload, options이죠. 먼저 pushSubscription은 push 알림을 받을 상대의 구독(Subscription) 객체 값을 가지고 있습니다. 사진 상에는 나와있지 않지만 DB에서 필요한 구독 객체 값을 읽어와서 pushSubscription 객체에 할당하도록 코딩하였습니다. 참고로, 구독 객체를 이용해서 특정 웹 브라우저를 구분할 수 있습니다. 이외에도 사진과 같은 방법으로 payload 및 options 도 함수에 전달할 수 있습니다.  
 >
 >![](https://drive.google.com/uc?id=0B1_gPuiVJb9EbFlaNzdheWM2V3M)
 
