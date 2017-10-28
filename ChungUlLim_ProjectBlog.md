@@ -5,16 +5,16 @@
 
 **목차**
 1. 서론 | 청각장애인 분들이 겪는 카페 이용의 어려움
-2. 본론 | 해결의 실마리  
-   1) PWA란?  
+2. 본론 | 해결의 실마리    
+       1) PWA란?  
    2) PWA를 이용한 카페 주문완료 시스템  
    3) 시스템 배경 및 기반 기술  
-     >- AWS EC2 Amazon Linux 인스턴스 생성  
-     >- Node.js Server
-     >- HTTPS 사용을 위한 Let's encrypt CA 인증서 발급 받기  
-     >- Notification API & Push API  
+     - AWS EC2 Amazon Linux 인스턴스 생성  
+     - Node.js Server
+     - HTTPS 사용을 위한 Let's encrypt CA 인증서 발급 받기  
+     - Notification API & Push API  
 3. 결론 | 가능성과 한계  
-   1) 프로젝트 결과  
+       1) 프로젝트 결과  
    2) 프로젝트 요약 정리  
    3) 기대되는 효과  
    4) 한계  
@@ -28,6 +28,18 @@
 ## [ 2.본론 | 해결의 실마리 ]
 ### 1) PWA란?  
 ### 2) PWA를 이용한 카페 주문 완료 시스템  
+
+#### 시나리오  
+![](https://drive.google.com/uc?id=0B5nq7z8AsqfsX2Eta1Z1SnlRZm8)  
+손님이 카페 점원에게 주문을 한 후 nfc태크에 태깅을 합니다. 웹페이지 접속과 동시에 손님의 단말정보는 서버의 데이터베이스에 저장됩니다. 음료제작이 완료되면 손님의 단말기로 push알림이 보내어집니다.  
+
+#### 시스템 구성도  
+![](https://drive.google.com/uc?id=0B5nq7z8AsqfsRE9FcEhsM29XdWc)  
+  
+ Client 단말기(손님)는 nfc태깅을 통해 웹브라우저에 접속합니다.(1) 웹브라우저는 서버의 웹페이지data를 읽어 Client 단말기의 화면에 나타내 줍니다.(2, 3) 이때 웹브라우저에 서비스 워커가 등록되고(4) 손님이 웹페이지의 푸시알림허용버튼을 클릭하면 구독객체(푸시 메시지를 전송하기 위해 필요한 정보)가 서버의 데이터베이스에 저장됩니다.(5)
+ 
+ Manager 단말기(카페점원)도 (5)까지 Client 단말기와 동일하게 진행됩니다. Manager 단말기에서 Client 단말기에게 push알림을 보내면(6) 노드서버의 VAPID Key를 이용하여 Client 단말기로 push알림이 전송됩니다.(7)  
+
 ### 3) 시스템 배경 및 기반 기술  
 앞서 시스템이 어떤 시나리오로 동작하고 각 시스템 구성이 어떻게 연결되어 있는지, 그리고 시스템 구성 사이에 어떤 동작이 이루어지는지에 대해서 살펴보았습니다. 이제 위의 시스템 구성이 무엇을 가지고 만들어졌고, 구성 간 상호작용이 어떤 원리로 동작하는지 좀 더 자세히 알아보겠습니다. 이 설명의 목적은 시스템의 배경과 기반 기술의 전반적인 이해를 돕기 위한 것이므로, 너무 깊이 있는 내용은 생략하겠습니다.  
 > * **AWS EC2 Amazon Linux 인스턴스 생성**  
@@ -38,6 +50,7 @@
 >![](https://drive.google.com/uc?id=0B1_gPuiVJb9ER2g4cWdPTUF1QTA)
 >EC2 인스턴스를 생성할 때, Ubuntu, Red Hat, Amazon Linux 등의 선택지 중에 하나를 고르게 되는데 저희 시스템에는 Amazon Linux가 사용되었습니다. 인스턴스의 자세한 성능이나 생성 방법에 대해서는 생략하고, 중요하다고 생각되는 ‘보안그룹 설정’과 ‘키 페어’에 대해서만 간략하게 설명하도록 하겠습니다.
 >![](https://drive.google.com/uc?id=0B1_gPuiVJb9ESmQ1VElRNGh6OU0)
+>
 > **보안그룹 설정**  
 >먼저 보안 그룹(Security Group)은 간단하게 말해서 네트워크 정책에 따른 보안을 설정해 주는 개념입니다. 어떤 형태의 데이터를, 어느 길을 통해 받아들이고 내보낼 것인지에 대한 설정을 한다고 보시면 됩니다.
 >![](https://drive.google.com/uc?id=0B1_gPuiVJb9EQ3kwWmRfNWhEc0k)
@@ -45,7 +58,6 @@
 >
 >
 > **키 페어**  
->
 >다음으로 키 페어(Key pair)는 Public Key와 Private Key의 쌍을 의미합니다. 이 개념도 깊게 들어가면 키 페어의 암호화 알고리즘 방식이 2048-bit SSH-2 RSA 방식이라는 등의 전문지식이 필요하므로, 일반적인 사용 방법을 EC2에서 사용하는 SSH 인증 방식을 통해 설명하겠습니다. 일단, Public key는 암호화에 사용되며 EC2 서버가 가지고 있다는 점과 Private key는 복호화에 사용되며 사용자(client)가 가지고 있다는 점을 염두해주세요.  
 >>1. Client는 Server에 SSH 접속 요청을 한다.  
 >>2. Server는 임의의 값을 생성하고 Public Key를 사용하여 해당 값을 암호화하여 Client에게 보낸다.  
