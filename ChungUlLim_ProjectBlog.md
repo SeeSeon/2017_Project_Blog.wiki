@@ -61,9 +61,9 @@ By 청울림 팀 | 김응준, 권소영, 심소정
 
 ## [ 2.본론 | 해결의 실마리 ]
 ### 1) PWA(Progressive Web Apps)란?  
-![](https://drive.google.com/uc?id=0B_tw6kLYMpZBc3hPbm9rdEpNeTQ)
-앱에 근접해가는 웹으로, 앱 수준과 같은 사용자 경험을 웹에서 제공하는 것을 목적으로 가짐  
 
+앱에 근접해가는 웹으로, 앱 수준과 같은 사용자 경험을 웹에서 제공하는 것을 목적으로 가짐  
+![](https://drive.google.com/uc?id=0B_tw6kLYMpZBajdSMWRaT3RTMzg)    
 **장점**  
 - 웹주소만 있으면 누구나 접근하여 사용할 수 있다.  
 - 단말기의 저장공간을 많이 차지 않는다.  
