@@ -39,7 +39,7 @@ By 청울림 팀 | 김응준, 권소영, 심소정
 첫번째로 한 대형 프랜차이즈 카페를 예로 들 수 있습니다.  
 
 ![](https://drive.google.com/uc?id=0B_tw6kLYMpZBdHU5UFhnY0hsTGc)
-![](https://drive.google.com/uc?id=0B_tw6kLYMpZBYU5QM3V2cGdsOGc)    
+![](https://drive.google.com/uc?id=0B_tw6kLYMpZBSkpvcWtHNV9zQms)  
   
 이 프랜차이즈 카페는 해당 카페의 앱을 다운 받아 휴대폰 단말기로 주문 완료 알림을 주는 서비스를 제공하고 있습니다. 휴대폰으로 알림을 받기때문에 진동벨이 필요 없는 좋은 대체 방안으로 보이는데요. 사실 앱 서비스가 진동벨을 대신하기는 어렵습니다. 그 이유는 두 가지가 있습니다.    
 
@@ -63,7 +63,7 @@ By 청울림 팀 | 김응준, 권소영, 심소정
 PWA란?  
 PWA(Progressive Web Apps)는 앱에 근접해가는 웹으로, 앱 수준과 같은 사용자 경험을 웹에서 제공하는 것을 목적으로 가진 것입니다.  
 
-![](http://www.bloter.net/wp-content/uploads/2017/03/PWA-2.gif)  
+![](https://drive.google.com/uc?id=0B_tw6kLYMpZBc3hPbm9rdEpNeTQ)  
 
 PWA의 장단점  
 장점  
@@ -80,7 +80,7 @@ Web App Manifest : Native App 접근성 제공
 Service Worker : 오프라인 캐싱, 백그라운드 처리  
 Push Notification : 푸시 알림  
 
-![](http://www.bloter.net/wp-content/uploads/2017/03/PWA-2.png)  
+![](https://drive.google.com/uc?id=0B_tw6kLYMpZBSUhjRGJkdFY1WnM)  
 
 모바일 웹이지만 푸시 알림을 보낼 수 있다. <출처: 구글 개발자 블로그>  
 
