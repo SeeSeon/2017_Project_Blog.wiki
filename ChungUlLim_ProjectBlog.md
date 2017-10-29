@@ -70,6 +70,7 @@ By 청울림 팀 | 김응준, 권소영, 심소정
 - 다양한 플랫폼을 통해서 홍보를 진행할 수 있다.  
 - 앱보다 빠른 구동속도를 가진다.  
 - 오프라인일 때에도 로딩이 가능하다.  
+
 **단점**  
 - 사용자가 한번 접속하게 하기는 쉽지만, 반복해 접속하게하기는 쉽지않다.    
 
@@ -89,7 +90,8 @@ Push Notification : 푸시 알림
 
 서비스워커가 별도의 생명주기를 가지고 동작한다고 하는데 이번에는 서비스워커의 생명주기에 대해서 알아보겠습니다.    
 
-**Service worker의 생명주기** ![](https://i2.wp.com/purelywebdesign.co.uk/wp-content/uploads/2016/04/service-worker-lifecycle.jpg?resize=400%2C356)  
+**Service worker의 생명주기**  
+![](https://i2.wp.com/purelywebdesign.co.uk/wp-content/uploads/2016/04/service-worker-lifecycle.jpg?resize=400%2C356)  
 
 사용자가 웹 페이지에 최초로 접속하면 서비스 워커는 install 이벤트를 시도합니다. install은 서비스 워커 별로 한 번만 호출되며, 해당 서비스워커 스크립트를 수정하면 브라우저는 다른 서비스워커로 간주합니다. install에 실패하면, 다음 웹 페이지 접속 시에 다시 install을 시도합니다. install을 성공하면 서비스워커는 activiated 상태, 즉 활성화가 됩니다. 이 단계에서, 서비스 워커는 fetch나 push 이벤트를 처리할 수 있습니다. 처리할 이벤트가 없는 때에는 idle 상태로 대기합니다.     
 
