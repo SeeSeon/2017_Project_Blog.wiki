@@ -61,7 +61,7 @@
 PWA란?  
 PWA(Progressive Web Apps)는 앱에 근접해가는 웹으로, 앱 수준과 같은 사용자 경험을 웹에서 제공하는 것을 목적으로 가진 것입니다.  
 
-![](영상넣기)  
+![](http://www.bloter.net/wp-content/uploads/2017/03/PWA-2.gif)  
 
 PWA의 장단점  
 장점  
@@ -78,7 +78,7 @@ Web App Manifest : Native App 접근성 제공
 Service Worker : 오프라인 캐싱, 백그라운드 처리  
 Push Notification : 푸시 알림  
 
-![](사진넣기)  
+![](http://www.bloter.net/wp-content/uploads/2017/03/PWA-2.png)  
 
 모바일 웹이지만 푸시 알림을 보낼 수 있다. <출처: 구글 개발자 블로그>  
 
