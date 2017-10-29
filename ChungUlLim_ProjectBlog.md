@@ -39,7 +39,8 @@ By 청울림 팀 | 김응준, 권소영, 심소정
 첫번째로 한 대형 프랜차이즈 카페를 예로 들 수 있습니다.  
 
 ![](https://drive.google.com/uc?id=0B_tw6kLYMpZBdHU5UFhnY0hsTGc)
-![](https://drive.google.com/uc?id=0B_tw6kLYMpZBYU5QM3V2cGdsOGc)      
+![](https://drive.google.com/uc?id=0B_tw6kLYMpZBYU5QM3V2cGdsOGc)    
+  
 이 프랜차이즈 카페는 해당 카페의 앱을 다운 받아 휴대폰 단말기로 주문 완료 알림을 주는 서비스를 제공하고 있습니다. 휴대폰으로 알림을 받기때문에 진동벨이 필요 없는 좋은 대체 방안으로 보이는데요. 사실 앱 서비스가 진동벨을 대신하기는 어렵습니다. 그 이유는 두 가지가 있습니다.    
 
 **이유 1. 모든 카페가 앱 서비스를 제공할 수는 없다.**  
