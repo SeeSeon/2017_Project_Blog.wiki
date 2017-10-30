@@ -112,7 +112,7 @@ Push Notification : 푸시 알림
 서비스 워커 파일의 위치는 도메인의 루트와 동일합니다. 서비스 워커는 현재 경로와 하위 경로에서만 동작하기 때문에, 서비스 워커의 동작 범위가 도메인의 모든 항목에 적용되어야하기 때문이죠.    
 
 
-웹 사이트의 다른 중요한 프로세스의 속도를 늦추지 않기 위해서 웹페이지를 완전히 다운로드한 후 서비스 워커를 등록하기원한다면, 아래의 코드처럼 window.addEventListener 을 추가해주면 됩니다.    
+웹 사이트의 다른 중요한 프로세스의 속도를 늦추지 않기 위해서 웹페이지를 완전히 다운로드한 후 서비스 워커를 등록 하는데요. 아래의 코드처럼 window.addEventListener 을 추가해주면 됩니다.    
 
 `if ('serviceWorker' in navigator) {  
   window.addEventListener('load', function() {  
