@@ -32,6 +32,12 @@
 
 ### 1. 큰 글씨
 ### 2. 제스처
+
+ 시각장애인을 포함한 모든 모바일 기기 사용자들은 제스처를 통해 휴대폰에 input을 넣습니다. 모바일 기기를 사용할 때를 생각해 보세요. 화면을 클릭하고, 우측으로, 또는 좌측으로 화면을 움직이고, 휴대폰을 흔드는 등의 행동을 함으로써 모바일 기기에 입력을 할 수 있습니다.  
+
+> 제스처의 경우 native 단에서 구현을 하는 것이 더 적합할 수 있습니다. 제공되는 method가 상대적으로 많고 편리합니다. 
+
+
 ### 3. TTS(Text To Speech)
 
 아이오닉 공식 documents(https://ionicframework.com/docs/) 에서 필요한 Native plugin의 설명을 읽고 사용할 수 있습니다. 원하는 플러그인에 대한 Usage, Supported Platforms에 대한 설명을 먼저 읽어보신 후 필요한 기능을 찾아 사용하시는 것이 좋습니다. 보통 제공하는 함수에 대한 설명도 모두 있어 document가 있는 경우 사용이 매우 용이합니다.  
@@ -42,8 +48,8 @@ Ionic 에서 지원하는 native plugin을 사용하기 위해서는 주로 다�
  
 가장 먼저 설치 과정입니다.
 
-    `$ ionic cordova plugin add cordova-plugin-tts`
-    `$ npm install --save @ionic-native/text-to-speech`
+    $ ionic cordova plugin add cordova-plugin-tts
+    $ npm install --save @ionic-native/text-to-speech
 
 대부분의 native plugin은 위와 같은 두 가지를 설치하도록 되어 있습니다. 이를 터미널 등에서 입력하면 설치가 이루어집니다. 
  
