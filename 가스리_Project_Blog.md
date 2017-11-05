@@ -25,7 +25,7 @@
 
 하지만 네이티브 앱은 안드로이드와 IOS의 호환이 되지 않기 때문에 별도로 제작을 해야 합니다. 어플리케이션이 업그레이드가 되면 제공자는 각 스토어에 다시 업로드를 해주어야 하고, 사용자는 스토어에서 업데이트를 해야 하는 번거로움이 있습니다. 또한 개발 시간과 비용도 상대적으로 많이 필요하다는 단점이 있습니다.
 
-![](https://drive.google.com/a/handong.edu/file/d/1VPQRSzJSSxqi76DomaHtDG138IvAPTxP/view?usp=sharing)
+![](https://drive.google.com/uc?id=1dDD0gpIvnwBh-V1Ps19fur-k8BtD8MSd)
 
 웹 앱은 스마트폰으로 볼 수 있는 모바일 웹 사이트를 말합니다. 스마트폰에 기본적으로 제공되는 인터넷 브라우저를 통해 주소를 입력하여 사용할 수 있습니다. 웹 앱은 모바일 웹 앱이라고도 불리며 HTML, CSS, JavaScript로 만들어 질 수 있습니다. 웹 앱은 멀티 플랫폼을 지원하며 개발 비용이 적게 든다는 장점이 있습니다. 
 
