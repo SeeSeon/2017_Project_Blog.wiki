@@ -59,12 +59,15 @@
 아파치 재단에서 만들었으며 웹 기술을 사용해서 앱을 만들 수 있게 해줍니다. 코도바는 플러그인을 통해 하드웨어의 카메라와 같은 네이티브 기능들을 쓸 수 있게 해줍니다. 
 
 ![](https://drive.google.com/uc?id=1A5BeSCYeptoHNgcApvdIHoXY8nc4eSYh)
+
 위에 그림에서 보이듯이, 코도바를 통해서 기술을 만들고 그 기술을 타입스크립트 프레임워크인 앵귤러가 틀을 만들고 아이오닉이 그 틀을 감싸서 돌아가는 것이라고 생각하면 됩니다. 
 
 아이오닉은 코도바와 앵귤러가 하는 일들을 묶어주는 기능뿐만 아니라 사용자들에게 편한 다양한 기능들을 제공해주고 있습니다.
+
 ![](https://drive.google.com/uc?id=1qFeok8KwjRSv8HNAtOFD_zkDd3Xb-C74)
 
 아이오닉 공식 documents(https://ionicframework.com/docs/) 에서 다양한 UI components, API에 대한 자세한 설명을 제공해주는 것을 볼 수 있습니다. 
+
 ![](https://drive.google.com/uc?id=1D5Bzc88GHz9e7eOW7aVxCxWjDMrAbbHp)
 
 아이오닉에서는 ion – slides 와 같은 다양한 ion - tag들을 제공해 개발자들에게 빠르게 구현할 수 있게 합니다
