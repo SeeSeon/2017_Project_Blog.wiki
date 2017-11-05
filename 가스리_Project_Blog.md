@@ -35,7 +35,7 @@
 
 아래의 사진들은 위에서 설명한 세 가지 개발 방식을 요약한 사진입니다.
 
-![](https://drive.google.com/open?id=1VPQRSzJSSxqi76DomaHtDG138IvAPTxP)
+![](https://drive.google.com/file/d/1VPQRSzJSSxqi76DomaHtDG138IvAPTxP/view?usp=sharing)
 
 네이티브 앱은 디바이스 API와 직접 연결될 수 있다는 특징을 가지고 있습니다. 
 웹 앱은 모바일 브라우저 위에 올라와 있는 것을 볼 수 있습니다.
