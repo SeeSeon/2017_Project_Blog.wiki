@@ -1,7 +1,7 @@
 # 시각장애인을 위한 오프라인 의류 쇼핑 솔루션
 가스리 | 권지혜, 민지호, 신지호, 원은지
 
-## 목차
+# 목차
 1. 서론 | 문제 정의 및 프로젝트 개요
 2. 본론 | 
    1) 시스템 배경 및 기반 기술
@@ -11,12 +11,12 @@
 
 ***
 
-## 서론
+# 서론
 ## 문제 정의 및 프로젝트 개요
 
 신지호 부분입니다 --
 
-## 본론
+# 본론
 ## 시스템 배경 및 기반 기술
 
 원은지 부분입니다 --
@@ -37,10 +37,9 @@
 아이오닉 공식 documents(https://ionicframework.com/docs/) 에서 필요한 Native plugin의 설명을 읽고 사용할 수 있습니다. 원하는 플러그인에 대한 Usage, Supported Platforms에 대한 설명을 먼저 읽어보신 후 필요한 기능을 찾아 사용하시는 것이 좋습니다. 보통 제공하는 함수에 대한 설명도 모두 있어 document가 있는 경우 사용이 매우 용이합니다.  
 Ionic 에서 지원하는 native plugin을 사용하기 위해서는 주로 다음의 절차를 거칩니다. 여기서 저희가 사용한 Text to speech 기능을 예를 들어 설명해 보겠습니다.  
 
-1) Cordova plugin을 설치한다.
+1) Cordova plugin을 설치한다.  
 가장 먼저 설치 과정입니다.
 
-     
 `      $ ionic cordova plugin add cordova-plugin-tts`  
       `$ npm install --save @ionic-native/text-to-speech`
      
@@ -52,7 +51,5 @@ Ionic 에서 지원하는 native plugin을 사용하기 위해서는 주로 다�
 다음으로 이 플러그인을 사용하기 위하여 app’s `NgModule`에 해당 플러그인을 추가해주어야 합니다.  
 경로는 프로젝트의 `/src/app/app.module.ts` 입니다.
 
-
-
-## 결론
-### 프로젝트 요약 및 확장
+# 결론
+## 프로젝트 요약 및 확장
