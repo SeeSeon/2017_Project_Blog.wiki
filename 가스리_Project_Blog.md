@@ -35,18 +35,39 @@
 
 아래의 사진들은 위에서 설명한 세 가지 개발 방식을 요약한 사진입니다.
 
-![](https://drive.google.com/file/d/1VPQRSzJSSxqi76DomaHtDG138IvAPTxP/view?usp=sharing)
+![](https://drive.google.com/uc?id=1VPQRSzJSSxqi76DomaHtDG138IvAPTxP)
 
 네이티브 앱은 디바이스 API와 직접 연결될 수 있다는 특징을 가지고 있습니다. 
 웹 앱은 모바일 브라우저 위에 올라와 있는 것을 볼 수 있습니다.
 하이브리드 앱은 웹 코드를 네이티브 컨테이너가 감싸며 이 또한 디바이스 API에 접근할 수 있다는 것을 보여주고 있습니다.
 
-
-
-
 ### 2. 아이오닉이란?
 
+자, 이제 그럼 하이브리드 앱의 프레임 워크인 아이오닉에 대해 알아보겠습니다.
+아이오닉2 framework는 angular js 2, cordova를 중심으로 다양한 UI components, API를 제공해주는 프레임워크입니다. 
+아이오닉을 사용하기 위해서는 먼저 아래의 요소들에 대한 지식이 있어야 합니다.
+1) 앵귤러
+2) 타입스크립트
+3) 코도바
 
+순서대로 설명해보도록 하겠습니다.
+1) 앵귤러란?
+현재 구글이 관리하고 있으며, 클라이언트 쪽 어플리케이션을 개발하는데 필요한 프레임워크 입니다.
+2) 타입스크립트란?
+마이크로소프트가 관리하고 있으며, 스케일 확장이 가능한 자바스크립트입니다. 즉, 자바스크립트에서 타입이 생긴 언어라고 볼 수 있습니다.
+3) 코도바란?
+아파치 재단에서 만들었으며 웹 기술을 사용해서 앱을 만들 수 있게 해줍니다. 코도바는 플러그인을 통해 하드웨어의 카메라와 같은 네이티브 기능들을 쓸 수 있게 해줍니다. 
+
+![](https://drive.google.com/uc?id=1A5BeSCYeptoHNgcApvdIHoXY8nc4eSYh)
+위에 그림에서 보이듯이, 코도바를 통해서 기술을 만들고 그 기술을 타입스크립트 프레임워크인 앵귤러가 틀을 만들고 아이오닉이 그 틀을 감싸서 돌아가는 것이라고 생각하면 됩니다. 
+
+아이오닉은 코도바와 앵귤러가 하는 일들을 묶어주는 기능뿐만 아니라 사용자들에게 편한 다양한 기능들을 제공해주고 있습니다.
+![](https://drive.google.com/uc?id=1qFeok8KwjRSv8HNAtOFD_zkDd3Xb-C74)
+
+아이오닉 공식 documents(https://ionicframework.com/docs/) 에서 다양한 UI components, API에 대한 자세한 설명을 제공해주는 것을 볼 수 있습니다. 
+![](https://drive.google.com/uc?id=1D5Bzc88GHz9e7eOW7aVxCxWjDMrAbbHp)
+
+아이오닉에서는 ion – slides 와 같은 다양한 ion - tag들을 제공해 개발자들에게 빠르게 구현할 수 있게 합니다
 
 Reference
 - http://i.wik.im/280311 
