@@ -37,19 +37,69 @@
 아이오닉 공식 documents(https://ionicframework.com/docs/) 에서 필요한 Native plugin의 설명을 읽고 사용할 수 있습니다. 원하는 플러그인에 대한 Usage, Supported Platforms에 대한 설명을 먼저 읽어보신 후 필요한 기능을 찾아 사용하시는 것이 좋습니다. 보통 제공하는 함수에 대한 설명도 모두 있어 document가 있는 경우 사용이 매우 용이합니다.  
 Ionic 에서 지원하는 native plugin을 사용하기 위해서는 주로 다음의 절차를 거칩니다. 여기서 저희가 사용한 Text to speech 기능을 예를 들어 설명해 보겠습니다.  
 
-1) Cordova plugin을 설치한다.  
+
+**1) Cordova plugin을 설치한다.**
+ 
 가장 먼저 설치 과정입니다.
 
-`      $ ionic cordova plugin add cordova-plugin-tts`  
-      `$ npm install --save @ionic-native/text-to-speech`
-     
+    `$ ionic cordova plugin add cordova-plugin-tts`
+    `$ npm install --save @ionic-native/text-to-speech`
 
-대부분의 native plugin은 위와 같은 두 가지를 설치하도록 되어 있습니다. 이를 터미널 등에서 입력하면 설치가 이루어집니다.
-
-2) app’s module에 이 플러그인을 추가한다.  
+대부분의 native plugin은 위와 같은 두 가지를 설치하도록 되어 있습니다. 이를 터미널 등에서 입력하면 설치가 이루어집니다. 
+ 
+**2) app’s module에 이 플러그인을 추가한다.**  
 
 다음으로 이 플러그인을 사용하기 위하여 app’s `NgModule`에 해당 플러그인을 추가해주어야 합니다.  
-경로는 프로젝트의 `/src/app/app.module.ts` 입니다.
+경로는 프로젝트의 `/src/app/app.module.ts` 입니다. 다음과 같이 사용할 플러그인을 import 해주세요.
+
+      import { TextToSpeech } from '@ionic-native/text-to-speech';
+
+그 후 NgModule 내의 providers에 추가해주시면 됩니다.
+
+    @NgModule({
+    …
+    providers: [
+    …
+    TextToSpeech,
+    …
+    ]})
+
+이제 모든 사용 준비를 마쳤습니다!
+
+**3) 사용하고자 하는 페이지의 .ts 파일에서 사용한다.**. 
+
+파일 상단 import를 2)과 동일하게 하고, 
+
+     import { TextToSpeech } from '@ionic-native/text-to-speech';
+
+constructor에서 정의한 후에 사용하면 됩니다.
+
+    constructor(public navCtrl: NavController, public navParams: NavParams, private tts: TextToSpeech) {
+     }
+
+저희는 다음과 같은 함수를 만들어 사용했습니다.   
+
+    async speak(line): Promise<any> {
+    try {
+      await this.tts.speak({
+        text: line,
+        locale: 'ko-KR',
+        rate: 1
+      });
+      console.log('speak function start!');
+     }
+    catch (e) {
+      console.log(e);
+     }
+    }
+
+실제 사용은 다음과 같이 합니다. 참 쉽죠?
+
+    this.speak(`스타일체크를 시작해볼게요. 먼저 음성안내를 받아, 스타일체크 블록 장판으로 이동해 주세요! 
+    스타일체크 볼록 장판에 바르게 서면 효과음과 함께 스타일체크를 시작합니다. 
+    네, 스타일 볼록 장판에 서셨어요. 두번 탭하시면 스타일 체크가 5초 후에 시작됩니다.`);
+
+> `(backtick/backquote)를 사용하면 여러줄을 동시에 string으로 인식하게 할 수 있습니다. 꽤나 유용합니다.
 
 # 결론
 ## 프로젝트 요약 및 확장
