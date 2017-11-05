@@ -41,13 +41,18 @@
 웹 앱은 모바일 브라우저 위에 올라와 있는 것을 볼 수 있습니다.
 하이브리드 앱은 웹 코드를 네이티브 컨테이너가 감싸며 이 또한 디바이스 API에 접근할 수 있다는 것을 보여주고 있습니다.
 
-Reference
--http://i.wik.im/280311 
--IBM 소프트웨어 WebSphere Thought Leadership 백서 
+
 
 
 ### 2. 아이오닉이란?
 
+
+
+Reference
+- http://i.wik.im/280311 
+- IBM 소프트웨어 WebSphere Thought Leadership 백서 
+- http://sisir.tistory.com/17
+- https://ionicframework.com/
 
 ## 사용 기술
 
