@@ -202,13 +202,12 @@ Reference
  앞서 설명 들으신 대로 ionic framework 는 웹앱과 스마트폰과의 중간다리 역할을 하는 cordova 위에서 동작합니다.
 Cordova가 하는 주된 역할 중의 하나가 웹앱 프로젝트에서 스마트폰의 native기능을 사용할 수 있도록 해주는 것인데요.
 Cordova plugin이 그 역할을 합니다.
-![](https://drive.google.com/0B-B_J93WDWdnZ05WaHphZGtfZVE/view?usp=sharing)
-![](https://drive.google.com/a/handong.edu/file/d/0B-B_J93WDWdnZ05WaHphZGtfZVE/view?usp=sharing)
+![](https://drive.google.com/uc?id=0B-B_J93WDWdnZ05WaHphZGtfZVE/view?usp=sharing)
 
  위 설명대로 cordova plugin은 플랫폼별 native 기능에 대해 JavaScript로 된 인터페이스를 제공합니다. Cordova plugin은 직접 만들 수도 있고, 누군가 만들어 놓은 것을 가져다 쓸 수도 있습니다. 저희 프로젝트에서는 cordova plugin으로 만들어져 있는 indooratlas SDK, NFC, TTS, STT 등의 모듈을 가져와서 사용하고 있습니다.
  Cordova plugin을 ionic 프로젝트에서 사용하려고 하면 한 가지 문제가 생깁니다. Ionic2 부터는 javascript가 아닌 typescript를 사용한다는 것인데요, typescript는 javascript에 type을 만들어 객체지향적으로 사용할 수 있도록 만든 javascript의 superset입니다. 사실상 javascript와 동일한 언어이지만 문법이 달라 cordova plugin을 그대로 가져와 사용하기에는 무리가 있습니다. 그래서 ionic framework에서는 “ionic-native”를 제공합니다.
 
-![](https://drive.google.com/a/handong.edu/file/d/0B-B_J93WDWdnQTVvNDF6SVRtR0k/view?usp=sharing)
+![](https://drive.google.com/uc?id=0B-B_J93WDWdnQTVvNDF6SVRtR0k/view?usp=sharing)
 
  Ionic-native는 cordova plugin을 typescript로 감싸 그 인터페이스를 제공하는 역할을 합니다. 정리해보면 native 코드를 cordova가 javascript 인터페이스로 감싸고, ionic framework에서는 그것을 typescript 인터페이스로 감싸는 것이죠. 하지만 여기서 제공하는 기능들은 한정적이기 때문에 이외의 플러그인을 사용할 때는 다른 방법을 사용해야 합니다.
  저희 프로젝트에서 한 축을 담당하고 있는 IndoorAtlas도 그런 경우 였는데요. 모듈에 대한 설명과 같이 사용법을 알아보겠습니다.
@@ -255,9 +254,27 @@ indoorAtlas 이용하려면 크게 세가지 단계를 거쳐야 합니다.
 
  시각장애인을 포함한 모든 모바일 기기 사용자들은 제스처를 통해 휴대폰에 input을 넣습니다. 모바일 기기를 사용할 때를 생각해 보세요. 화면을 클릭하고, 우측으로, 또는 좌측으로 화면을 움직이고, 휴대폰을 흔드는 등의 행동을 함으로써 모바일 기기에 입력을 할 수 있습니다.  
 
-> 제스처의 경우 native 단에서 구현을 하는 것이 더 적합할 수 있습니다. 제공되는 method가 상대적으로 많고 편리합니다.
+> 제스처의 경우 native 단에서 구현을 하는 것이 좋습니다. 제공하는 기능이 더 많고 쉽게 사용할 수 있습니다. 
 
-![gesture](https://drive.google.com/file/d/0B1b8Ja-hvDJ2X2ZSSFF1WUJQRnc/view?usp=sharing)
+1) 기본 제스처
+Angular의 Event binding을 통해 사용자의 행동을 인식하고 이후 행동을 정의할 수 있습니다. 간단한 기본 제스처는 쉽게 사용이 가능합니다. 가령 click을 했을 때 특정 함수가 실행되게 하려면 다음과 같이 하면 됩니다. 
+
+    <button (click)="onSave()">Save</button>
+
+이 경우, Save라 적힌 버튼을 클릭하면 (click 이벤트), onSave() method가 실행이 됩니다. 이렇게 생성 가능한 이벤트 목록은 다음을 참조하세요. https://coursetro.com/posts/code/59/Angular-4-Event-Binding
+
+유저가 이벤트를 생성하면 이에 따른 시스템 반응이 있겠죠? 가령, 우리가 모바일 사용 시 하는 행동들을 생각해보면, 버튼을 클릭하면 다음 페이지로 넘어간다던가, 특정 파일이 실행된다던가 하는 어떤 action을 수행할 것입니다. 이를 위해 해당 event에 대한 데이터 값 등을 전달해주는 것이 event object `$event`입니다. 
+
+    <button (click)="myEvent($event)">My Button</button>
+
+괄호 안에 `$event` object를 통해 함수의 parameter로 이벤트 변수들을 전달할 수 있습니다. 
+
+2) custom event 구성
+
+화면 전체에서 작동하는 스와이프 기능을 구현하기 위해 저희는 다음과 같이 코드를 구성했습니다.
+
+T4-to-right.ts(directive) 
+
 ### 3. TTS(Text To Speech)
 
 아이오닉 공식 documents(https://ionicframework.com/docs/) 에서 필요한 Native plugin의 설명을 읽고 사용할 수 있습니다. 원하는 플러그인에 대한 Usage, Supported Platforms에 대한 설명을 먼저 읽어보신 후 필요한 기능을 찾아 사용하시는 것이 좋습니다. 보통 제공하는 함수에 대한 설명도 모두 있어 document가 있는 경우 사용이 매우 용이합니다.  
@@ -325,7 +342,7 @@ constructor에서 정의한 후에 사용하면 됩니다.
     스타일체크 볼록 장판에 바르게 서면 효과음과 함께 스타일체크를 시작합니다.
     네, 스타일 볼록 장판에 서셨어요. 두번 탭하시면 스타일 체크가 5초 후에 시작됩니다.`);
 
-> `(backtick/backquote)를 사용하면 여러줄을 동시에 string으로 인식하게 할 수 있습니다. 꽤나 유용합니다.
+> `(backtick/backquote)를 사용하면 여러줄을 동시에 string으로 인식하게 할 수 있습니다.
 
 # 결론
 ## 프로젝트 요약 및 확장
