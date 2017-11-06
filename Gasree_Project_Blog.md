@@ -202,49 +202,72 @@ Reference
  앞서 설명 들으신 대로 ionic framework 는 웹앱과 스마트폰과의 중간다리 역할을 하는 cordova 위에서 동작합니다. 
 Cordova가 하는 주된 역할 중의 하나가 웹앱 프로젝트에서 스마트폰의 native기능을 사용할 수 있도록 해주는 것인데요. 
 Cordova plugin이 그 역할을 합니다.
-![](https://drive.google.com/uc?id=0B-B_J93WDWdnZ05WaHphZGtfZVE)
-
- 위 설명대로 cordova plugin은 플랫폼별 native 기능에 대해 JavaScript로 된 인터페이스를 제공합니다. Cordova plugin은 직접 만들 수도 있고, 누군가 만들어 놓은 것을 가져다 쓸 수도 있습니다. 저희 프로젝트에서는 cordova plugin으로 만들어져 있는 indooratlas SDK, NFC, TTS, STT 등의 모듈을 가져와서 사용하고 있습니다.
- Cordova plugin을 ionic 프로젝트에서 사용하려고 하면 한 가지 문제가 생깁니다. Ionic2 부터는 javascript가 아닌 typescript를 사용한다는 것인데요, typescript는 javascript에 type을 만들어 객체지향적으로 사용할 수 있도록 만든 javascript의 superset입니다. 사실상 javascript와 동일한 언어이지만 문법이 달라 cordova plugin을 그대로 가져와 사용하기에는 무리가 있습니다. 그래서 ionic framework에서는 “ionic-native”를 제공합니다.
+![](https://drive.google.com/uc?id=0B-B_J93WDWdnZ05WaHphZGtfZVE)  
+  위 설명대로 cordova plugin은 플랫폼별 native 기능에 대해 JavaScript로 된 인터페이스를 제공합니다. Cordova plugin은 직접 만들 수도 있고, 누군가 만들어 놓은 것을 가져다 쓸 수도 있습니다. 저희 프로젝트에서는 cordova plugin으로 만들어져 있는 indooratlas SDK, NFC, TTS, STT 등의 모듈을 가져와서 사용하고 있습니다.  
+  Cordova plugin을 ionic 프로젝트에서 사용하려고 하면 한 가지 문제가 생깁니다. Ionic2 부터는 javascript가 아닌 typescript를 사용한다는 것인데요, typescript는 javascript에 type을 만들어 객체지향적으로 사용할 수 있도록 만든 javascript의 superset입니다. 사실상 javascript와 동일한 언어이지만 문법이 달라 cordova plugin을 그대로 가져와 사용하기에는 무리가 있습니다. 그래서 ionic framework에서는 “ionic-native”를 제공합니다.
 
 ![](https://drive.google.com/uc?id=0B-B_J93WDWdnQTVvNDF6SVRtR0k)
-
- Ionic-native는 cordova plugin을 typescript로 감싸 그 인터페이스를 제공하는 역할을 합니다. 정리해보면 native 코드를 cordova가 javascript 인터페이스로 감싸고, ionic framework에서는 그것을 typescript 인터페이스로 감싸는 것이죠. 하지만 여기서 제공하는 기능들은 한정적이기 때문에 이외의 플러그인을 사용할 때는 다른 방법을 사용해야 합니다.
- 저희 프로젝트에서 한 축을 담당하고 있는 IndoorAtlas도 그런 경우 였는데요. 모듈에 대한 설명과 같이 사용법을 알아보겠습니다.
+  
+  Ionic-native는 cordova plugin을 typescript로 감싸 그 인터페이스를 제공하는 역할을 합니다. 정리해보면 native 코드를 cordova가 javascript 인터페이스로 감싸고, ionic framework에서는 그것을 typescript 인터페이스로 감싸는 것이죠. 하지만 여기서 제공하는 기능들은 한정적이기 때문에 이외의 플러그인을 사용할 때는 다른 방법을 사용해야 합니다.  
+  저희 프로젝트에서 한 축을 담당하고 있는 IndoorAtlas도 그런 경우 였는데요. 모듈에 대한 설명과 같이 사용법을 알아보겠습니다.
 
 ### 2.실내측위 IndoorAtlas
-####    2.1. IndoorAtlas란
-  저희 프로젝트의 기능 중 하나인 실내 내비게이션 구현을 위해 실내측위 기술이 필요합니다. 여러분들이 흔히 알고 계시는 GPS는 건물 내에서는 GPS가 정확한 위치를 찾지 못해, 다른 대안이 필요합니다. 현재 많은 기술들을 이용하여 실내측위를 구현하고 있는데, 그 예로 Beacon을 이용하는 방법, wifi를 이용하는 방법 등이 있습니다.
+####    2.1. IndoorAtlas란  
+  저희 프로젝트의 기능 중 하나인 실내 내비게이션 구현을 위해 실내측위 기술이 필요합니다. 여러분들이 흔히 알고 계시는 GPS는 건물 내에서는 GPS가 정확한 위치를 찾지 못해, 다른 대안이 필요합니다. 현재 많은 기술들을 이용하여 실내측위를 구현하고 있는데, 그 예로 Beacon을 이용하는 방법, wifi를 이용하는 방법 등이 있습니다.  
   그 중 저희가 선택한 기술은 자기장의 왜곡을 이용하는 것입니다. 철새들이 길을 찾을 때 지구의 자기장을 이용하는 것에서 힌트를 얻어 만든 것인데요. 뒤에서 설명 하겠지만 철새가 자기장 지도를 학습하고 길을 찾아가는 과정이 자기장 실내측위를 사용하는 방법과 매우 흡사합니다. 중요한 내용은 아니지만 신기해서… 누가 했는지 철새는 잘 코딩 되어있군요!
 
-![](https://drive.google.com/uc?id=0B-B_J93WDWdnY01FSk5VQzhfTzg)
-
+![](https://drive.google.com/uc?id=0B-B_J93WDWdnY01FSk5VQzhfTzg)  
   아래 그림 처럼 자기장이 실내 철제 구조물을 만나 왜곡되면, 마치 지문처럼 고유한 값을 가지고 나타난다고 합니다. 이것을 스마트폰에 있는 지구자기장 센서를 통해 매핑하고 그곳의 자기장을 하나의 좌표로 이용하는 것이 지자기를 이용한 실내측위의 핵심입니다.
 
-![](https://drive.google.com/a/handong.edu/file/d/0B-B_J93WDWdnaWxkQ2VsUzNtNFU/view?usp=sharing)
+![](https://drive.google.com/uc?id=0B-B_J93WDWdnaWxkQ2VsUzNtNFU/view?usp=sharing)  
+  아래의 그림은 여러가지 실내측위 기술을 비교한 것인데, 표를 보시면 자기장 실내측위 방법이 비교적 정확한 것을 알 수 있습니다.  
+  자세한 내용이 궁금하신 분들은 링크를 참고하시기 바랍니다!  
+  http://www.indooratlas.com/wp-content/uploads/2016/03/magnetic_positioning_opus_jun2014.pdf
 
-  아래의 그림은 여러가지 실내측위 기술을 비교한 것인데, 표를 보시면 자기장 실내측위 방법이 비교적 정확한 것을 알 수 있습니다.
-  자세한 내용이 궁금하신 분들은 링크를 참고하시기 바랍니다!
-http://www.indooratlas.com/wp-content/uploads/2016/03/magnetic_positioning_opus_jun2014.pdf
-![](https://drive.google.com/a/handong.edu/file/d/0B-B_J93WDWdnZWFXZWlGYkRKbWc/view?usp=sharing)
+![](https://drive.google.com/uc?id=0B-B_J93WDWdnZWFXZWlGYkRKbWc/view?usp=sharing)  
 
- 이러한 자기장 측위법을 이용해서 실내측위 서비스를 제공하는 회사가 IndoorAtlas 입니다. 고맙게도 SDK를 안드로이드와 iOS, 그리고 우리가 원하는 Cordova Plugin으로도 제공을 해줍니다.
+  이러한 자기장 측위법을 이용해서 실내측위 서비스를 제공하는 회사가 IndoorAtlas 입니다. 고맙게도 SDK를 안드로이드와 iOS, 그리고 우리가 원하는 Cordova Plugin으로도 제공을 해줍니다.
 
-##    2.2.사용법
+####    2.2.사용법  
   다음으로 indoorAtlas를 이용해 ionic framework로 실내 측위를 제공하는 어플을 만드는 법을 알아보겠습니다.
 indoorAtlas 이용하려면 크게 세가지 단계를 거쳐야 합니다.
- 
-       1) 실내측위를 하고자 하는 건물의 위치와 층별 실내 지도 입력 단계(floor plan)
-  
+   
+      1) 실내측위를 하고자 하는 건물의 위치와 층별 실내 지도 입력 단계(floor plan)  
   https://app.indooratlas.com/ 사이트에 들어가면 원하는 장소에 원하는 지도를 넣을 수 있습니다. Google Map을 통해 뉴턴홀의 위치를
  찾고, 뉴턴홀3층에 대한 실내 지도를 입력한 모습입니다. 이 작업을 floor plan이라고 합니다.
  
-![](https://drive.google.com/a/handong.edu/file/d/0B-B_J93WDWdnX0NjMVZJbWdncG8/view?usp=sharing)
-
-       2) 공간의 경로를 지정하고 신호 정보를 모으는 단계
+![](https://drive.google.com/uc?id=0B-B_J93WDWdnX0NjMVZJbWdncG8/view?usp=sharing)
+  
+      2) 공간의 경로를 지정하고 신호 정보를 모으는 단계  
   Android의 Map creator 어플을 이용하여 waypoint를 설정하고, waypoints 간의 경로를 걸어가면서 맵에 저장합니다
-      - 
-
+      -	calibration
+![](https://drive.google.com/uc?id=0B-B_J93WDWdnOFJFSFdwZzM4NWc) 
+      - waypoint 설정 및 경로 저장
+![](https://drive.google.com/uc?id=0B-B_J93WDWdnU0FOVkV2WGFLQWs)  
+      - positioning test
+![](https://drive.google.com/uc?id=0B-B_J93WDWdnMGtPZjhLLW5iZjQ)  
+     실제로 매핑을 완료한 뉴턴홀 복도에서 움직여본 결과입니다. 초록색으로 칠해진 부분이 mapping이 잘 된 부분이라고 보시면 됩니다.  
+      
+      3) SDK를 어플리케이션에 합치는 단계  
+   마지막으로 ionic 프로젝트에 cordova plugin으로 된 SDK를 다운받아 넣고 코딩을 하는 단계입니다.  
+        1. 커맨드창에서 다음 명령어를 입력하여  platform을 추가하고 플러그인을 설치합니다.  
+     cordova platform add android  
+     cordova plugin add cordova-plugin-indooratlas
+![](https://drive.google.com/uc?id=0B-B_J93WDWdnSG9wYXNHRVlleDQ)  
+  설치가 완료되면 위와 같이 프로젝트에 플러그인이 들어가 있는 것을 확인할 수 있습니다.  
+        2. 실제로 저희가 사용할 함수들은 js파일에 들어 있습니다.  
+        저 중에 IndoorAtlas 파일을 열어보겠습니다.
+![](https://drive.google.com/uc?id=0B-B_J93WDWdnYV9SLTFBRDJOeGc)
+![](https://drive.google.com/uc?id=0B-B_J93WDWdnZkRhZGlpUU5MN0U)  
+  IndoorAtlas가 정의되어 있고 그 안에 여러가지 함수들이 정의되어 있는 것을 볼 수 있습니다. 그 부분이 module.exports로 이 파일 외에서도 사용할 수 있도록 되어있네요.  
+        3. 3.	이제 아래 그림처럼 사용하고자 하는 typescript 파일에 가서 선언한 후 함수를 가져다 사용하기만 하면 됩니다.
+![](https://drive.google.com/uc?id=0B-B_J93WDWdnUl9TTEZmY1VLeWc)  
+  여기서 사용한 initialize 함수는 아까 입력한 floorplan의 API key를 받아와서 ‘이 부분에 대한 실내측위를 실행하겠다’ 라고 초기화시켜주는 함수입니다.  
+  그밖의 SDK 함수들은 http://docs.indooratlas.com/develop/cordova/api/ 에서 확인하실 수 있습니다!  
+  #### 2.3. 프로젝트 내에서의 역할, 향후 과제  
+   앞에서 설명드린 부분은 indooratlas를 어플리케이션 내에 끌어오는 부분 까지 입니다. 저희 프로젝트에서는 indooratlas를 통해 실내 위치 정보를 받아 오고, 그 정보를 통해 쇼핑몰까지의 최단 경로를 안내해주는 내비게이션을 제공 합니다.  
+   따라서 향후 과제는 자기장이 매핑된 실내 지도에 좌표에 따른 쇼핑 정보를 집어 넣고, 각각 쇼핑몰 사이의 경로를 제공하는 것을 구현하는 것입니다. 
+  
 ## 인터페이스 구현
 
 시각장애인을 주 사용자로 설정한 저희의 솔루션에서 User Interface는 매우 중요한 요소입니다. 일반적으로 ‘인터페이스’라고 하면 떠올리는, 눈에 보이는 화면 구성과 동시에, 보이지 않는 부분에서의 interaction 또한 요구되기 때문입니다. 이에 저희는 콘텐츠융합디자인학부의 ‘주여’ 팀과 협업을 진행하여 화면 구성 완성도를 높였습니다.  
