@@ -201,6 +201,7 @@ Reference
  앞서 설명 들으신 대로 ionic framework 는 웹앱과 스마트폰과의 중간다리 역할을 하는 cordova 위에서 동작합니다. 
 Cordova가 하는 주된 역할 중의 하나가 웹앱 프로젝트에서 스마트폰의 native기능을 사용할 수 있도록 해주는 것인데요. 
 Cordova plugin이 그 역할을 합니다.
+![](https://drive.google.com/0B-B_J93WDWdnZ05WaHphZGtfZVE/view?usp=sharing)
 ![](https://drive.google.com/a/handong.edu/file/d/0B-B_J93WDWdnZ05WaHphZGtfZVE/view?usp=sharing)
 
  위 설명대로 cordova plugin은 플랫폼별 native 기능에 대해 JavaScript로 된 인터페이스를 제공합니다. Cordova plugin은 직접 만들 수도 있고, 누군가 만들어 놓은 것을 가져다 쓸 수도 있습니다. 저희 프로젝트에서는 cordova plugin으로 만들어져 있는 indooratlas SDK, NFC, TTS, STT 등의 모듈을 가져와서 사용하고 있습니다.
