@@ -273,7 +273,72 @@ Angular의 Event binding을 통해 사용자의 행동을 인식하고 이후 �
 
 화면 전체에서 작동하는 스와이프 기능을 구현하기 위해 저희는 다음과 같이 코드를 구성했습니다.
 
-T4-to-right.ts(directive) 
+`T4-to-right.ts(directive) `
+
+    import { Directive, Input, ElementRef, Renderer, Output, EventEmitter } from '@angular/core';
+    import { DomController } from 'ionic-angular';
+    
+    @Directive({
+      selector: '[t4-to-right]' // Attribute selector
+    })
+    
+    export class T4ToRightDirective {
+    
+      @Input('startLeft') startLeft: any;
+      @Input('startTop') startTop: any;
+    
+      @Output() overDrag: any = new EventEmitter();
+      @Output() aaa: number = 0;
+      @Output() dighdigh: any = new EventEmitter();
+      triggered: boolean = false;
+      
+      @Output()
+      panpan: EventEmitter<any> = new EventEmitter();
+      constructor(public element: ElementRef, public renderer: Renderer, public domCtrl: DomController ) {
+      }
+    ngOnInit(){
+       // this.renderer.setElementStyle(this.element.nativeElement, 'position', 'absolute');    
+        let hammer = new window['Hammer'](this.element.nativeElement);
+        hammer.get('pan').set({ direction: window['Hammer'].DIRECTION_ALL});
+        hammer.on('pan', (ev) => {
+          this.handlePan(ev);
+          this.panpan.emit(ev);
+        })
+      }
+     }
+
+이 directive 는 코드 내에서 다음과 같이 사용됩니다.
+
+    <ion-content t4-to-right (pan)="panEvent($event)" (click)="onLongPress($event)">
+
+    <div class="interationCircle" [style.left] = "position + 'px'"> <img src="assets/t2img/navCircle2.png"></div>
+
+
+    constructor(public navCtrl: NavController, public navParams: NavParams, private tts: TextToSpeech) {
+        this.triggered = false;
+        this.position = this.defaultX;
+      }
+
+
+    panEvent(e) {
+          
+              if (e.deltaX <= -140 && !this.triggered) {
+                this.triggered = true;
+                this.position = 66.5;
+                //event 실행
+                this.navCtrl.push(T5Page, {}, { animate: false });
+              }
+              else if (this.position > 66.5) {
+            this.position = this.defaultX + e.deltaX;
+            if (e.isFinal == true) {
+              this.position = this.defaultX;
+              this.triggered = false;
+            }
+          }
+        }
+
+
+
 
 ### 3. TTS(Text To Speech)
 
