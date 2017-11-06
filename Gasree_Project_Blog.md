@@ -224,12 +224,12 @@ Cordova plugin이 그 역할을 합니다.
 ![](https://drive.google.com/uc?id=0B-B_J93WDWdnY01FSk5VQzhfTzg)  
   아래 그림 처럼 자기장이 실내 철제 구조물을 만나 왜곡되면, 마치 지문처럼 고유한 값을 가지고 나타난다고 합니다. 이것을 스마트폰에 있는 지구자기장 센서를 통해 매핑하고 그곳의 자기장을 하나의 좌표로 이용하는 것이 지자기를 이용한 실내측위의 핵심입니다.
 
-![](https://drive.google.com/uc?id=0B-B_J93WDWdnaWxkQ2VsUzNtNFU/view?usp=sharing)  
+![](https://drive.google.com/uc?id=0B-B_J93WDWdnaWxkQ2VsUzNtNFU)  
   아래의 그림은 여러가지 실내측위 기술을 비교한 것인데, 표를 보시면 자기장 실내측위 방법이 비교적 정확한 것을 알 수 있습니다.  
   자세한 내용이 궁금하신 분들은 링크를 참고하시기 바랍니다!  
   http://www.indooratlas.com/wp-content/uploads/2016/03/magnetic_positioning_opus_jun2014.pdf
 
-![](https://drive.google.com/uc?id=0B-B_J93WDWdnZWFXZWlGYkRKbWc/view?usp=sharing)  
+![](https://drive.google.com/uc?id=0B-B_J93WDWdnZWFXZWlGYkRKbWc)  
 
   이러한 자기장 측위법을 이용해서 실내측위 서비스를 제공하는 회사가 IndoorAtlas 입니다. 고맙게도 SDK를 안드로이드와 iOS, 그리고 우리가 원하는 Cordova Plugin으로도 제공을 해줍니다.
 
@@ -241,7 +241,7 @@ indoorAtlas 이용하려면 크게 세가지 단계를 거쳐야 합니다.
   https://app.indooratlas.com/ 사이트에 들어가면 원하는 장소에 원하는 지도를 넣을 수 있습니다. Google Map을 통해 뉴턴홀의 위치를
  찾고, 뉴턴홀3층에 대한 실내 지도를 입력한 모습입니다. 이 작업을 floor plan이라고 합니다.
 
-![](https://drive.google.com/uc?id=0B-B_J93WDWdnX0NjMVZJbWdncG8/view?usp=sharing)
+![](https://drive.google.com/uc?id=0B-B_J93WDWdnX0NjMVZJbWdncG8)
 
       2) 공간의 경로를 지정하고 신호 정보를 모으는 단계  
   Android의 Map creator 어플을 이용하여 waypoint를 설정하고, waypoints 간의 경로를 걸어가면서 맵에 저장합니다
@@ -315,7 +315,7 @@ css 파일에서 해당 이미지의 위치 등을 설정할 수 있습니다. �
 
 > 제스처의 경우 native 단에서 구현을 하는 것이 좋습니다. 제공하는 기능이 더 많고 쉽게 사용할 수 있습니다.
 
-2.1 기본 제스처  
+**2.1 기본 제스처**  
 
 Angular의 Event binding을 통해 사용자의 행동을 인식하고 이후 행동을 정의할 수 있습니다. 간단한 기본 제스처는 쉽게 사용이 가능합니다. 가령 click을 했을 때 특정 함수가 실행되게 하려면 다음과 같이 하면 됩니다.   
 
@@ -329,7 +329,7 @@ Angular의 Event binding을 통해 사용자의 행동을 인식하고 이후 �
 
 괄호 안에 `$event` object를 통해 함수의 parameter로 이벤트 변수들을 전달할 수 있습니다.
 
-2.2 custom event 구성  
+**2.2 custom event 구성**
 
 화면 전체에서 작동하는 스와이프 기능을 구현하기 위해 저희는 다음과 같이 코드를 구성했습니다.
 
