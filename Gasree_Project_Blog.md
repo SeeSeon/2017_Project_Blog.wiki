@@ -202,22 +202,22 @@ Reference
  앞서 설명 들으신 대로 ionic framework 는 웹앱과 스마트폰과의 중간다리 역할을 하는 cordova 위에서 동작합니다. 
 Cordova가 하는 주된 역할 중의 하나가 웹앱 프로젝트에서 스마트폰의 native기능을 사용할 수 있도록 해주는 것인데요. 
 Cordova plugin이 그 역할을 합니다.
-![](https://drive.google.com/uc?id=0B-B_J93WDWdnZ05WaHphZGtfZVE/view?usp=sharing)
+![](https://drive.google.com/uc?id=0B-B_J93WDWdnZ05WaHphZGtfZVE)
 
  위 설명대로 cordova plugin은 플랫폼별 native 기능에 대해 JavaScript로 된 인터페이스를 제공합니다. Cordova plugin은 직접 만들 수도 있고, 누군가 만들어 놓은 것을 가져다 쓸 수도 있습니다. 저희 프로젝트에서는 cordova plugin으로 만들어져 있는 indooratlas SDK, NFC, TTS, STT 등의 모듈을 가져와서 사용하고 있습니다.
  Cordova plugin을 ionic 프로젝트에서 사용하려고 하면 한 가지 문제가 생깁니다. Ionic2 부터는 javascript가 아닌 typescript를 사용한다는 것인데요, typescript는 javascript에 type을 만들어 객체지향적으로 사용할 수 있도록 만든 javascript의 superset입니다. 사실상 javascript와 동일한 언어이지만 문법이 달라 cordova plugin을 그대로 가져와 사용하기에는 무리가 있습니다. 그래서 ionic framework에서는 “ionic-native”를 제공합니다.
 
-![](https://drive.google.com/uc?id=0B-B_J93WDWdnQTVvNDF6SVRtR0k/view?usp=sharing)
+![](https://drive.google.com/uc?id=0B-B_J93WDWdnQTVvNDF6SVRtR0k)
 
  Ionic-native는 cordova plugin을 typescript로 감싸 그 인터페이스를 제공하는 역할을 합니다. 정리해보면 native 코드를 cordova가 javascript 인터페이스로 감싸고, ionic framework에서는 그것을 typescript 인터페이스로 감싸는 것이죠. 하지만 여기서 제공하는 기능들은 한정적이기 때문에 이외의 플러그인을 사용할 때는 다른 방법을 사용해야 합니다.
  저희 프로젝트에서 한 축을 담당하고 있는 IndoorAtlas도 그런 경우 였는데요. 모듈에 대한 설명과 같이 사용법을 알아보겠습니다.
 
-## 2.실내측위 👍 IndoorAtlas
-##    2.1. IndoorAtlas란
+### 2.실내측위 IndoorAtlas
+####    2.1. IndoorAtlas란
   저희 프로젝트의 기능 중 하나인 실내 내비게이션 구현을 위해 실내측위 기술이 필요합니다. 여러분들이 흔히 알고 계시는 GPS는 건물 내에서는 GPS가 정확한 위치를 찾지 못해, 다른 대안이 필요합니다. 현재 많은 기술들을 이용하여 실내측위를 구현하고 있는데, 그 예로 Beacon을 이용하는 방법, wifi를 이용하는 방법 등이 있습니다.
   그 중 저희가 선택한 기술은 자기장의 왜곡을 이용하는 것입니다. 철새들이 길을 찾을 때 지구의 자기장을 이용하는 것에서 힌트를 얻어 만든 것인데요. 뒤에서 설명 하겠지만 철새가 자기장 지도를 학습하고 길을 찾아가는 과정이 자기장 실내측위를 사용하는 방법과 매우 흡사합니다. 중요한 내용은 아니지만 신기해서… 누가 했는지 철새는 잘 코딩 되어있군요!
 
-![](https://drive.google.com/a/handong.edu/file/d/0B-B_J93WDWdnY01FSk5VQzhfTzg/view?usp=sharing)
+![](https://drive.google.com/uc?id=0B-B_J93WDWdnY01FSk5VQzhfTzg)
 
   아래 그림 처럼 자기장이 실내 철제 구조물을 만나 왜곡되면, 마치 지문처럼 고유한 값을 가지고 나타난다고 합니다. 이것을 스마트폰에 있는 지구자기장 센서를 통해 매핑하고 그곳의 자기장을 하나의 좌표로 이용하는 것이 지자기를 이용한 실내측위의 핵심입니다.
 
@@ -243,8 +243,7 @@ indoorAtlas 이용하려면 크게 세가지 단계를 거쳐야 합니다.
 
        2) 공간의 경로를 지정하고 신호 정보를 모으는 단계
   Android의 Map creator 어플을 이용하여 waypoint를 설정하고, waypoints 간의 경로를 걸어가면서 맵에 저장합니다
-      - 
-## 인터페이스 구현
+      - ## 인터페이스 구현
 
 시각장애인을 주 사용자로 설정한 저희의 솔루션에서 User Interface는 매우 중요한 요소입니다. 일반적으로 ‘인터페이스’라고 하면 떠올리는, 눈에 보이는 화면 구성과 동시에, 보이지 않는 부분에서의 interaction 또한 요구되기 때문입니다. 이에 저희는 콘텐츠융합디자인학부의 ‘주여’ 팀과 협업을 진행하여 화면 구성 완성도를 높였습니다.  
 시각장애인의 모바일 사용성을 높이기 위해 저희가 사용한 세 가지 방법은 큰 글씨, 제스처, TTS입니다. 이 장에서는, UI의 이론적인 부분보다는 실제 구현 부분에 초점을 맞추고자 합니다.
