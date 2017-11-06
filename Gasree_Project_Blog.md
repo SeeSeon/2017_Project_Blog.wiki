@@ -199,8 +199,8 @@ Reference
 실내 측위 방법에 대해 설명하겠습니다.
 
 ### 1. Native 기능 사용하기
- 앞서 설명 들으신 대로 ionic framework 는 웹앱과 스마트폰과의 중간다리 역할을 하는 cordova 위에서 동작합니다. 
-Cordova가 하는 주된 역할 중의 하나가 웹앱 프로젝트에서 스마트폰의 native기능을 사용할 수 있도록 해주는 것인데요. 
+ 앞서 설명 들으신 대로 ionic framework 는 웹앱과 스마트폰과의 중간다리 역할을 하는 cordova 위에서 동작합니다.
+Cordova가 하는 주된 역할 중의 하나가 웹앱 프로젝트에서 스마트폰의 native기능을 사용할 수 있도록 해주는 것인데요.
 Cordova plugin이 그 역할을 합니다.
 ![](https://drive.google.com/uc?id=0B-B_J93WDWdnZ05WaHphZGtfZVE/view?usp=sharing)
 
@@ -233,17 +233,17 @@ http://www.indooratlas.com/wp-content/uploads/2016/03/magnetic_positioning_opus_
 ##    2.2.사용법
   다음으로 indoorAtlas를 이용해 ionic framework로 실내 측위를 제공하는 어플을 만드는 법을 알아보겠습니다.
 indoorAtlas 이용하려면 크게 세가지 단계를 거쳐야 합니다.
- 
+
        1) 실내측위를 하고자 하는 건물의 위치와 층별 실내 지도 입력 단계(floor plan)
-  
+
   https://app.indooratlas.com/ 사이트에 들어가면 원하는 장소에 원하는 지도를 넣을 수 있습니다. Google Map을 통해 뉴턴홀의 위치를
  찾고, 뉴턴홀3층에 대한 실내 지도를 입력한 모습입니다. 이 작업을 floor plan이라고 합니다.
- 
+
 ![](https://drive.google.com/a/handong.edu/file/d/0B-B_J93WDWdnX0NjMVZJbWdncG8/view?usp=sharing)
 
        2) 공간의 경로를 지정하고 신호 정보를 모으는 단계
   Android의 Map creator 어플을 이용하여 waypoint를 설정하고, waypoints 간의 경로를 걸어가면서 맵에 저장합니다
-      - 
+      -
 ## 인터페이스 구현
 
 시각장애인을 주 사용자로 설정한 저희의 솔루션에서 User Interface는 매우 중요한 요소입니다. 일반적으로 ‘인터페이스’라고 하면 떠올리는, 눈에 보이는 화면 구성과 동시에, 보이지 않는 부분에서의 interaction 또한 요구되기 때문입니다. 이에 저희는 콘텐츠융합디자인학부의 ‘주여’ 팀과 협업을 진행하여 화면 구성 완성도를 높였습니다.  
