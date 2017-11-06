@@ -263,7 +263,7 @@ indoorAtlas 이용하려면 크게 세가지 단계를 거쳐야 합니다.
   설치가 완료되면 위와 같이 프로젝트에 플러그인이 들어가 있는 것을 확인할 수 있습니다.  
         2. 실제로 저희가 사용할 함수들은 js파일에 들어 있습니다.  
         저 중에 IndoorAtlas 파일을 열어보겠습니다.
-![](https://drive.google.com/uc?id=0B-B_J93WDWdnYV9SLTFBRDJOeGc)
+![](https://drive.google.com/uc?id=0B-B_J93WDWdnYV9SLTFBRDJOeGc)   
 ![](https://drive.google.com/uc?id=0B-B_J93WDWdnZkRhZGlpUU5MN0U)  
   IndoorAtlas가 정의되어 있고 그 안에 여러가지 함수들이 정의되어 있는 것을 볼 수 있습니다. 그 부분이 module.exports로 이 파일 외에서도 사용할 수 있도록 되어있네요.  
         3. 이제 아래 그림처럼 사용하고자 하는 typescript 파일에 가서 선언한 후 함수를 가져다 사용하기만 하면 됩니다.
