@@ -202,13 +202,12 @@ Reference
  앞서 설명 들으신 대로 ionic framework 는 웹앱과 스마트폰과의 중간다리 역할을 하는 cordova 위에서 동작합니다. 
 Cordova가 하는 주된 역할 중의 하나가 웹앱 프로젝트에서 스마트폰의 native기능을 사용할 수 있도록 해주는 것인데요. 
 Cordova plugin이 그 역할을 합니다.
-![](https://drive.google.com/0B-B_J93WDWdnZ05WaHphZGtfZVE/view?usp=sharing)
-![](https://drive.google.com/a/handong.edu/file/d/0B-B_J93WDWdnZ05WaHphZGtfZVE/view?usp=sharing)
+![](https://drive.google.com/uc?id=0B-B_J93WDWdnZ05WaHphZGtfZVE/view?usp=sharing)
 
  위 설명대로 cordova plugin은 플랫폼별 native 기능에 대해 JavaScript로 된 인터페이스를 제공합니다. Cordova plugin은 직접 만들 수도 있고, 누군가 만들어 놓은 것을 가져다 쓸 수도 있습니다. 저희 프로젝트에서는 cordova plugin으로 만들어져 있는 indooratlas SDK, NFC, TTS, STT 등의 모듈을 가져와서 사용하고 있습니다.
  Cordova plugin을 ionic 프로젝트에서 사용하려고 하면 한 가지 문제가 생깁니다. Ionic2 부터는 javascript가 아닌 typescript를 사용한다는 것인데요, typescript는 javascript에 type을 만들어 객체지향적으로 사용할 수 있도록 만든 javascript의 superset입니다. 사실상 javascript와 동일한 언어이지만 문법이 달라 cordova plugin을 그대로 가져와 사용하기에는 무리가 있습니다. 그래서 ionic framework에서는 “ionic-native”를 제공합니다.
 
-![](https://drive.google.com/a/handong.edu/file/d/0B-B_J93WDWdnQTVvNDF6SVRtR0k/view?usp=sharing)
+![](https://drive.google.com/uc?id=0B-B_J93WDWdnQTVvNDF6SVRtR0k/view?usp=sharing)
 
  Ionic-native는 cordova plugin을 typescript로 감싸 그 인터페이스를 제공하는 역할을 합니다. 정리해보면 native 코드를 cordova가 javascript 인터페이스로 감싸고, ionic framework에서는 그것을 typescript 인터페이스로 감싸는 것이죠. 하지만 여기서 제공하는 기능들은 한정적이기 때문에 이외의 플러그인을 사용할 때는 다른 방법을 사용해야 합니다.
  저희 프로젝트에서 한 축을 담당하고 있는 IndoorAtlas도 그런 경우 였는데요. 모듈에 대한 설명과 같이 사용법을 알아보겠습니다.
