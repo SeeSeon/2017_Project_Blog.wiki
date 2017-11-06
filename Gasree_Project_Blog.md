@@ -311,17 +311,18 @@ Angular의 Event binding을 통해 사용자의 행동을 인식하고 이후 �
 
     <ion-content t4-to-right (pan)="panEvent($event)" (click)="onLongPress($event)">
   
+다음과 같이 html 파일 화면 전체에 directive를 정의하여 이벤트를 받아올 수 있게 합니다.
   
     <div class="interationCircle" [style.left] = "position + 'px'"> <img src="assets/t2img/navCircle2.png"></div>  
 
-
+이벤트로 생성된 값이 다시 화면 구성에 사용되는 부분입니다.
 
     constructor(public navCtrl: NavController, public navParams: NavParams, private tts: TextToSpeech) {
         this.triggered = false;
         this.position = this.defaultX;
       }  
 
-
+constructor에서 포지션 정의를 해 줍니다.
 
     panEvent(e) {
           
@@ -340,8 +341,10 @@ Angular의 Event binding을 통해 사용자의 행동을 인식하고 이후 �
           }
         }  
 
+다음과 같이 사용합니다.  
 
-
+이 코드의 결과는 다음과 같습니다.  
+![gestureExample](https://drive.google.com/uc?id=0B1b8Ja-hvDJ2X2ZSSFF1WUJQRnc)
 
 ### 3. TTS(Text To Speech)
 
