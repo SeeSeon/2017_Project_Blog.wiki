@@ -257,7 +257,8 @@ indoorAtlas 이용하려면 크게 세가지 단계를 거쳐야 합니다.
    마지막으로 ionic 프로젝트에 cordova plugin으로 된 SDK를 다운받아 넣고 코딩을 하는 단계입니다.  
         1. 커맨드창에서 다음 명령어를 입력하여  platform을 추가하고 플러그인을 설치합니다.  
      cordova platform add android  
-     cordova plugin add cordova-plugin-indooratlas
+     cordova plugin add cordova-plugin-indooratlas  
+  
 ![](https://drive.google.com/uc?id=0B-B_J93WDWdnSG9wYXNHRVlleDQ)  
   설치가 완료되면 위와 같이 프로젝트에 플러그인이 들어가 있는 것을 확인할 수 있습니다.  
         2. 실제로 저희가 사용할 함수들은 js파일에 들어 있습니다.  
@@ -265,7 +266,7 @@ indoorAtlas 이용하려면 크게 세가지 단계를 거쳐야 합니다.
 ![](https://drive.google.com/uc?id=0B-B_J93WDWdnYV9SLTFBRDJOeGc)
 ![](https://drive.google.com/uc?id=0B-B_J93WDWdnZkRhZGlpUU5MN0U)  
   IndoorAtlas가 정의되어 있고 그 안에 여러가지 함수들이 정의되어 있는 것을 볼 수 있습니다. 그 부분이 module.exports로 이 파일 외에서도 사용할 수 있도록 되어있네요.  
-        3. 3.	이제 아래 그림처럼 사용하고자 하는 typescript 파일에 가서 선언한 후 함수를 가져다 사용하기만 하면 됩니다.
+        3. 이제 아래 그림처럼 사용하고자 하는 typescript 파일에 가서 선언한 후 함수를 가져다 사용하기만 하면 됩니다.
 ![](https://drive.google.com/uc?id=0B-B_J93WDWdnUl9TTEZmY1VLeWc)  
   여기서 사용한 initialize 함수는 아까 입력한 floorplan의 API key를 받아와서 ‘이 부분에 대한 실내측위를 실행하겠다’ 라고 초기화시켜주는 함수입니다.  
   그밖의 SDK 함수들은 http://docs.indooratlas.com/develop/cordova/api/ 에서 확인하실 수 있습니다!  
