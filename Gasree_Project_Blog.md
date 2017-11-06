@@ -205,7 +205,7 @@ Reference
 
 > 제스처의 경우 native 단에서 구현을 하는 것이 더 적합할 수 있습니다. 제공되는 method가 상대적으로 많고 편리합니다.
 
-
+![gesture](https://drive.google.com/file/d/0B1b8Ja-hvDJ2X2ZSSFF1WUJQRnc/view?usp=sharing)
 ### 3. TTS(Text To Speech)
 
 아이오닉 공식 documents(https://ionicframework.com/docs/) 에서 필요한 Native plugin의 설명을 읽고 사용할 수 있습니다. 원하는 플러그인에 대한 Usage, Supported Platforms에 대한 설명을 먼저 읽어보신 후 필요한 기능을 찾아 사용하시는 것이 좋습니다. 보통 제공하는 함수에 대한 설명도 모두 있어 document가 있는 경우 사용이 매우 용이합니다.  
