@@ -18,7 +18,7 @@
 
 시각장애인이 장애로 인하여 일상 생활에 여러 불편함을 겪고 있다. 특히 장애로 인해 소비 활동을 능동적으로 할 수 없다. 따라서 현재는 대대분의 시각장애인은 동행인과 함께 쇼핑을 하는 형태이거나 , 혼자 소비활동을 하기도 하지만 어려움을 겪고 있다. 따라서 소비활동을 원할 때 도움을 줄 수 있는 동행인이 당장 없거나 동행인이 있다고 해도 모든 활동을 같이해야 하는 것에 대해 미안함과 불편함을 느끼고 있다.
 ####
-![](assets/Gasree_Project_Blog/shinji_1.png)
+![](https://drive.google.com/uc?id=0B5DjI6xWc5VrUHRWbkRuUlJNaDQ)
 -> 대부분이 오프라인 쇼핑에 의존하고 있지만, 의류 정보 파악에 취약
 ####
 **최종목표**
@@ -61,7 +61,9 @@
 
 ####
 **전체 시스템 개요도**
-![](assets/Gasree_Project_Blog/shinji_2.png)
+
+![](https://drive.google.com/uc?id=0B5DjI6xWc5VrZVZzWTc5dFNuRjg)
+
 
 
 ###용어 설명
