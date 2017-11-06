@@ -252,6 +252,33 @@ indoorAtlas 이용하려면 크게 세가지 단계를 거쳐야 합니다.
 
 ### 1. 큰 글씨
 
+저희는 큰 글씨로 만들어진 이미지를 불러와서 화면 구성에 사용하는 방법을 사용하였습니다. 
+또한 프로젝트 기간 문제로 인해서 특정 플랫폼에 한정한 화면 디자인을 구성했습니다.  
+이미지를 프로젝트 내 경로에 저장한 후, html 파일에서 경로의 이미지를 불러와서 사용하면 됩니다. 
+
+    <div [@nav1]="nav1State" class="cShadow"><img src="assets/t2img/Navigator1.png"></div>
+
+css 파일에서 해당 이미지의 위치 등을 설정할 수 있습니다. 이 때 보통은 절대위치인 pt 단위를 사용한다고 하는데, 저희는 px 단위를 사용했습니다. 다음과 같이 위치 설정이 가능합니다.  
+
+    .cShadow{
+        position:   absolute;
+        padding:    0;
+        border:     0;
+        width:      765px;
+        height:     765px;
+        left:       -372px;
+        top:        -7px;      
+    }
+
+![getdata](https://drive.google.com/uc?id=0B1b8Ja-hvDJ2VDNQQ1N5UTY3bms)
+
+  
+다음과 같이 자료를 받아  
+
+![outputscreen](https://drive.google.com/uc?id=0B1b8Ja-hvDJ2ZGRpejNZcFNFbVk)
+
+  
+다음과 같은 화면을 만들어 낼 수 있어요!
 
 ### 2. 제스처
 
