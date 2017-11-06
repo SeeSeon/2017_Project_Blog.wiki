@@ -193,7 +193,15 @@ Reference
 
 ## 사용 기술
 
-민지호 부분입니다 --
+저희 프로젝트에서 한 축을 담당하는 실내측위 기술은 cordova plugin SDK로 된 아이오닉 외부모듈을 이용해 만들어집니다.
+먼저 ionic framework에서 cordova를 이용해 native 기능을 사용하는 방법, 나아가 SDK를 끌어와 사용하는 방법을 설명하고
+실내 측위 방법에 대해 설명하겠습니다.
+
+###1. Native 기능 사용하기
+ 앞서 설명 들으신 대로 ionic framework 는 웹앱과 스마트폰과의 중간다리 역할을 하는 cordova 위에서 동작합니다. 
+Cordova가 하는 주된 역할 중의 하나가 웹앱 프로젝트에서 스마트폰의 native기능을 사용할 수 있도록 해주는 것인데요. 
+Cordova plugin이 그 역할을 합니다.
+
 
 ## 인터페이스 구현
 
