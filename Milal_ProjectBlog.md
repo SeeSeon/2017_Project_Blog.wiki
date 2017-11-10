@@ -62,7 +62,6 @@
 
 
 
-
 ## 2. 목표: 휠체어 사용자들의 리뷰가 공유되는 지속적인 플랫폼
 
 
@@ -80,4 +79,14 @@
 지자체가 시설에 대한 정보를 받을 때, 휠체어 이용성에 대한 정보도 제공받고, 그 정보에 쉽게 접근할 수 있다면 휠체어 사용자들에게 매우 유용할 것이다.
 
 
-![](https://drive.google.com/uc?id=1Aax4IQysUm2BD4bhjmAFi9tkVM5EVTiu)
+![최종 main 화면](https://drive.google.com/uc?id=1Aax4IQysUm2BD4bhjmAFi9tkVM5EVTiu)
+
+
+
+# Ⅱ. 본론
+## 1. Android native 플랫폼
+우리가 흔히 사용하는 스마트폰의 어플리케이션에는 개발 방식에는 크게 3가지가 있습니다. 바로 네이티브 앱, 웹 앱, 하이브리드 앱 방식인데요, 이 3가지 방식의 장단점 및 특징 들은
+[가스리 프로젝트 블로그](https://github.com/SeeSeon/2017_Project_Blog/wiki/Gasree_Project_Blog)
+에서 잘 설명하고 있으니 여기서는 넘어가도록 하겠습니다. 
+
+이 중 저희가 택한 개발 방식은 바로 네이티브 앱이고요, 가장 대표적인 스마트폰 OS인 Android와 iOS 중 **Android 기반의 네이티브 앱**입니다. 
