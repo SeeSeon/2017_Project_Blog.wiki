@@ -8,6 +8,8 @@
 1. 배경
 1) 소외된 휠체어 사용자  
 
+####
+![](https://drive.google.com/uc?id=0B5DjI6xWc5VrUHRWbkRuUlJNaDQ)
 ![](https://drive.google.com/uc?id=1_7T7y_qhsELt4frnwggHVNwCM2sLPQge)  
 ![](https://drive.google.com/open?id=1_7T7y_qhsELt4frnwggHVNwCM2sLPQge)
 2017년, 대한민국의 도시 문화는 이미 눈부시게 발전하였다. 세계 어디를 보아도, 우리나라처럼 버스와 지하철로 도시 어디든 누빌 수 있고, 늦은 시간에도 즐길 거리 먹을거리가 즐비하고, 치안 또한 훌륭한 이런 곳은 흔치 않다. 
