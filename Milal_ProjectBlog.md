@@ -82,7 +82,7 @@
 ### 개괄 화면 및 시스템 블록도
 ![최종 main 화면](https://drive.google.com/uc?id=1Aax4IQysUm2BD4bhjmAFi9tkVM5EVTiu)
 
-![블록도](https://drive.google.com/uc?id=1cXENkZlDR7Uth8Oq3I5FBP-NOlj2w1-b)
+![블록도](https://drive.google.com/uc?id=1X1HImBXeP3Eln_CTB9PZ8YDvePi5ByvY)
 
 
 
