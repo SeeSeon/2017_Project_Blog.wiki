@@ -105,8 +105,74 @@
 이 자료는 시장 조사 업체 가트너가 발표한 자료로 2017년 기준, 스마트폰 운영체제의 시장 점유율을 보여줍니다. 보시다시피 현재, Android가 86%, iOS가 14%로 스마트폰 운영체제는 사실상 이 두 가지로 양분되었습니다. 저희는 그리하여 스마트폰 시장의 가장 큰 부분을 차지하고 있는 Android 플랫폼 기반의 네이티브 앱으로 접근하게 되었습니다.
 
 ### 2) Android 플랫폼의 변화: 이젠 Kotlin
+
 Android 어플리케이션을 개발하는 언어를 JAVA로 알고계시는 분이 아직 많으실텐데요, 2017년 5월 18일, 구글은 Android의 공식 언어는 이제 **Kotlin** 이라는 중대 발표를 합니다.
+
 ![](https://drive.google.com/uc?id=1puQ88rnZg6fQl-F1v81R2BmiDgGOGKLn) 
 
-(실제로 Android 개발자 홈페이지에 들어가면 이렇게 나옵니다.)
+Kotlin은 JetBrains사에서 만든 오픈소스 개발 언어입니다. Kotlin의 장점은 간결함, 안전함, 다재다능함, 호환성등을 들 수 있습니다. Java로 개발하는 것보다 코드의 양이 줄어들고, 널 포인트 예외(NullPointerExceptions)에 대한 안전성이 증가합니다.
+
+Java에서 다음과 같이 구현되었던 코드가
+
+`
+button.setOnClickListener(new View.OnClickListener(){
+
+    @Override
+
+    public void onClick(View v){
+
+        doSomething();
+
+    }
+
+});
+`
+
+`
+button.setOnClickListener { 
+doSomething()
+}
+` 
+
+Kotlin에서는 이렇게 간결하게 바뀔 수 있죠!
+
+Kotlin은 또한 JAVA 언어와 100% 상호 호환이 됩니다.
+
+`
+// Calling Java code from Kotlin
+
+class KotlinClass {
+
+    fun kotlinDoSomething() {
+
+        val javaClass = JavaClass()
+
+        javaClass.javaDoSomething()
+
+        println(JavaClass().prop)
+
+    }
+}
+
+==================================
+
+// Calling Kotlin code from Java
+
+public class JavaClass {
+
+    public String getProp() { return "Hello"; }
+
+    public void javaDoSomething() {
+
+        new KotlinClass().kotlinDoSomething();
+
+    }
+}
+`
+Kotlin 공식 블로그에 의하면, Kotlin의 목표는 풀스택 웹 개발, Android와 iOS앱, 그리고 임베디드와 IoT등 모든 개발을 다양한 플랫폼에서 Kotlin으로만 개발할 수 있도록 하는 것이라고 한만큼 Kotlin은 꾸준히 영역을 넓혀가며 발전해가고있는 추세입니다.
+
+저희가 Android 개발을 들어간 시점에는 Kotlin이 발표되지 않았었고, 얼마 전까지만 해도 참고할만한 소스가 많지 않았기에 저희 프로젝트에는 적용하지 않았지만, 앞으로 Android를 다루는 개발자라면 Kotlin의 사용법을 익히는 것은 필수라 할 수 있겠습니다!
+
+
+
 
