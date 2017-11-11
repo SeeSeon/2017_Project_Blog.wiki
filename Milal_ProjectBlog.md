@@ -79,7 +79,10 @@
 지자체가 시설에 대한 정보를 받을 때, 휠체어 이용성에 대한 정보도 제공받고, 그 정보에 쉽게 접근할 수 있다면 휠체어 사용자들에게 매우 유용할 것이다.
 
 
+### 개괄 화면 및 시스템 블록도
 ![최종 main 화면](https://drive.google.com/uc?id=1Aax4IQysUm2BD4bhjmAFi9tkVM5EVTiu)
+
+![블록도](https://drive.google.com/uc?id=1cXENkZlDR7Uth8Oq3I5FBP-NOlj2w1-b)
 
 
 
