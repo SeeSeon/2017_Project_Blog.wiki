@@ -220,11 +220,11 @@ Kotlin 공식 블로그에 의하면, Kotlin의 목표는 풀스택 웹 개발, 
 
 #### ② Tensorflow 설치
 
-![](https://drive.google.com/uc?id=1VAY513MJ-3gOvvvkIYIkO59qxb3DoL0P)
+![](https://drive.google.com/uc?id=1MOkqVJJ-yBu-FF1WxJ02Z1bP0F28Pd5j)
 
 텐서플로우 파일 받을 주소를 세팅합니다.
 
-![](https://drive.google.com/uc?id=1vKXCKq3OfEBRQvH3rGHTZx2sZi6njJYu)
+![](https://drive.google.com/uc?id=1bv8rcvkdvYb03kL7vQoAIp5YXL4gd8f_)
 
 그 다음, 텐서플로우를 설치합니다.
 
@@ -234,6 +234,7 @@ Kotlin 공식 블로그에 의하면, Kotlin의 목표는 풀스택 웹 개발, 
 
 ![](https://drive.google.com/uc?id=1RL6IN_FeJqBaLKWnyq_6N5kIPedHgSug)
 
+(출저: http://blog.danggun.net/4064)
 
 ### 2) Inception V3란
 
@@ -267,8 +268,7 @@ Inception V3 모델을 다운받은 뒤 사진을 인풋으로 주어 분류합�
 준비가 되었다면 구체적으로 시설에 대한 이미지를 어떻게 가져오는지 설명해 드리겠습니다. HTML parsing을 통해 검색하고자 하는 시설의 이미지 url들을 구글 이미지 검색으로 가져옵니다. 그리고 그 url들을 값으로 입력 받아 Bitmap 형식으로 바꾼 뒤 Inception 모델을 거쳐 사진에 해당되는 라벨들을 가져옵니다. 아래는 사진의 라벨들을 어떻게 입구 사진으로 판별하는지에 대한 알고리즘 시각화 자료입니다.
 
 ![](https://drive.google.com/uc?id=14LDoepUK6dHR_6TaTxc-RcAKwotFLrjT)
-![](https://drive.google.com/uc?id=11DKUP5OXCkHSFdHd8OvHYfAhITWcvcvd)
-![](https://drive.google.com/uc?id=1XxCXhhKYoPkigWBg2oi31Va5R2sZs5RQ)
+![](https://drive.google.com/uc?id=1jJC3l8ZOZewLZJ_izrceDr8FfMB8UB2j)
 
 이와 같은 과정을 거쳐 해당 사진이 입구 사진 혹은 건물 사진인지를 판별하여 사용자에게 보여주게 됩니다.
 
