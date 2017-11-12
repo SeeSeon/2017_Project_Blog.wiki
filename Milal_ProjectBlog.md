@@ -181,6 +181,6 @@ Wheelric의 두 번째 기능은 리뷰 작성 기능입니다. 작성된 정보
 이번 파트에서는 **안드로이드와 DB를 연동하는 방법**을 알아보겠습니다.
 
 ### 1) 안드로이드&데이터 베이스 연동방법
-![](https://drive.google.com/open?id=1lwwwlcuEFxSN8_0XZ6wPFaywQA29oLTp)
+![스마트폰 운영체제 점유율](https://drive.google.com/uc?id=1dvB4RQ1XbfrWRFWCpCyxcKITBqTXzERV)
 
 
