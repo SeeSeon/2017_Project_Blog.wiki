@@ -1,5 +1,4 @@
-# 시선 밀알팀 프로젝트 블로그
-## 휠체어 사용자를 위한 시설정보 어플리케이션
+# 시선 밀알팀 프로젝트 블로그 
 
 ***
 
@@ -187,4 +186,5 @@ Wheelric의 두 번째 기능은 리뷰 작성 기능입니다. 작성된 정보
 AWS(Amazon Web Service)는 다양한 서비스를 제공하며, EC2 인스턴스는 쉽게 말해 가상의 컴퓨터 한대를 빌리는 것입니다. 자신의 필요에 따라 OS를 선택할 수 있으며 wheeliric은 Linux를 사용합니다. 리뷰 플랫폼 운용에 필요한 데이터는 모두 MySQL 내부의 데이터베이스에 저장됩니다. MySQL이 안드로이드 application과 통신하기 위해서는 웹서버 Apache가 필요하며, php는 웹 스크립트 언어로, php 파일은 apache 웹서버 내에서 동작합니다. 
 
     그런데, 혹시 Eclipse를 사용해서 서버의 mysql과 연동되는 console 프로그램을 작성해보셨나요? 이클립스+ Java 환경에서는 JDBC라이브러를 사용, 웹서버를 쓰지 않고 아래와 같이 바로 mysql과 연동하셨을겁니다. 
+![(출처: https://m.blog.naver.com/PostView.nhn?blogId=alice_k106&logNo=220504885730&proxyReferer=https%3A%2F%2Fwww.google.co.kr%2F)](https://lh4.googleusercontent.com/Fr7idjS9rEWvcprByKrgENuGT6pNCP1MfeuxrZ9VWcSi9ic60bgf5r1hG4ikIwJTUcu3rAJGD7eF4CAQ61Hx=w666-h635)
 
