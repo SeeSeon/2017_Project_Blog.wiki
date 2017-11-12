@@ -197,4 +197,10 @@ AWS(Amazon Web Service)는 다양한 서비스를 제공하며, EC2 인스턴스
 Java 코드로 Http 요청을 보내면, Apache 웹서버는 요청받은 php 파일을 읽고, 이에 대한 응답으로 Json 포멧의 데이터를 위와 같이 보냅니다. 위의 json 데이터는 파싱된 형태이며, 실제 가장 처음에 받아지는 데이터의 형태는 아래와 같이 괄호로 중첩되서 나타납니다.
 ![](https://lh3.googleusercontent.com/mpYesM4VrRGGcDPOk7BqW3LtbZNP0PkLpu2d8NeNnwu9R5vX3svJCtMeniSKn7YpWlLnO736HY2LR1ZCWpUi=w666-h635)
 
+이렇게 하나의 string으로 받아진 데이터는, 자바 코드단에서 파싱을 통해 우리가 필요한 데이터만 뽑아내게 됩니다. 위의 데이터를 예로 들면, John의 가입정보인 month, day, year등만 뽑아내는 경우입니다. 
+
+### 2) 주요 코드
+MySQL과의 연동 위주로 이야기해보겠습니다.
+
+####데이터 읽기
 
