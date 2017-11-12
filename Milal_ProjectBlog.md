@@ -12,7 +12,7 @@
 ### Ⅱ. 본론 | 적용한 기술
 #### 1. Android native 플랫폼
  - 왜 네이티브 앱 일까?
- - Kotlin이란
+ - Android 플랫폼의 변화: 이젠 Kotlin
 #### 2. 이미지 분석 기능
  - Tensorflow란
  - Inception V3
