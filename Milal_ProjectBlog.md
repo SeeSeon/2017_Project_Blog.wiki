@@ -182,7 +182,7 @@ Wheelric의 두 번째 기능은 리뷰 작성 기능입니다. 작성된 정보
 이번 파트에서는 **안드로이드와 DB를 연동하는 방법**을 알아보겠습니다.
 
 ### 1) 안드로이드&데이터 베이스 연동방법
-![LAMP](https://lh3.googleusercontent.com/f20tPb68vhjIx95QzoAkLe-UOTWEnw8ZDzPnpIVDs1i-EYhnFB_3uhUQBOOvN5KjXUeN-Vsv-RcFZQ=w1366-h662-rw)
+![LAMP](https://drive.google.com/uc?id=1lwwwlcuEFxSN8_0XZ6wPFaywQA29oLTp)
 
 연동에 필요한 구성은 위의 그림과 같습니다. 안드로이드 App을 제외한 위의 네가지 요소를 일컬어 LAMP라 부르는데, 이는 Linux(서버), Apache(웹서버), MySQL(데이터베이스), Php(웹 스크립트 언어)를 의미합니다.
 AWS(Amazon Web Service)는 다양한 서비스를 제공하며, EC2 인스턴스는 쉽게 말해 가상의 컴퓨터 한대를 빌리는 것입니다. 자신의 필요에 따라 OS를 선택할 수 있으며 wheeliric은 Linux를 사용합니다. 리뷰 플랫폼 운용에 필요한 데이터는 모두 MySQL 내부의 데이터베이스에 저장됩니다. MySQL이 안드로이드 application과 통신하기 위해서는 웹서버 Apache가 필요하며, php는 웹 스크립트 언어로, php 파일은 apache 웹서버 내에서 동작합니다. 
@@ -190,14 +190,16 @@ AWS(Amazon Web Service)는 다양한 서비스를 제공하며, EC2 인스턴스
 그런데, 혹시 Eclipse를 사용해서 서버의 mysql과 연동되는 console 프로그램을 작성해보셨나요? 
 이클립스+ Java 환경에서는 JDBC라이브러를 사용, 웹서버를 쓰지 않고 아래와 같이 바로 mysql과 연동하셨을겁니다. 
 
-![](https://lh4.googleusercontent.com/Fr7idjS9rEWvcprByKrgENuGT6pNCP1MfeuxrZ9VWcSi9ic60bgf5r1hG4ikIwJTUcu3rAJGD7eF4CAQ61Hx=w666-h635)
+![](https://drive.google.com/uc?id=11_7y66t3yD4bPXrW6wu55nxKHvGEPd6y)
 
 그렇다면 웹서버, 왜 써야할까요?
 바로, **안드로이드의 경우, 보안의 이유로 외부 라이브러리와의 직접 연동을 막아놨기때문입니다.** 그래서 중간에 웹서버를 한번 거쳐서 정보를 꺼내옵니다.
-![](https://lh3.googleusercontent.com/wz8fa5H_P7u-mjIhtEDX5eeUuKfP53h5zbizb9CC9F-LRHBgCMpnRG1oJTYUBfwoAkIIj1nIpOocXxLR1fAN=w666-h635-rw)
+
+![](https://drive.google.com/uc?id=1CmuqbMxkgQiy3rjqFm2HcOWtnL6pBXIl)
 
 Java 코드로 Http 요청을 보내면, Apache 웹서버는 요청받은 php 파일을 읽고, 이에 대한 응답으로 Json 포멧의 데이터를 위와 같이 보냅니다. 위의 json 데이터는 파싱된 형태이며, 실제 가장 처음에 받아지는 데이터의 형태는 아래와 같이 괄호로 중첩되서 나타납니다.
-![](https://lh3.googleusercontent.com/mpYesM4VrRGGcDPOk7BqW3LtbZNP0PkLpu2d8NeNnwu9R5vX3svJCtMeniSKn7YpWlLnO736HY2LR1ZCWpUi=w666-h635)
+
+![](https://drive.google.com/uc?id=19GDHJPALcjLLejTSUn2uSgPU4V89j4cd)
 
 이렇게 하나의 string으로 받아진 데이터는, 자바 코드단에서 파싱을 통해 우리가 필요한 데이터만 뽑아내게 됩니다. 위의 데이터를 예로 들면, John의 가입정보인 month, day, year등만 뽑아내는 경우입니다. 
 
