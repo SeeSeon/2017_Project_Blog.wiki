@@ -11,6 +11,7 @@
 
 ### Ⅱ. 본론 | 적용한 기술
 #### 1. Android native 플랫폼
+#### 2. Tensorflow
 
 ### Ⅲ. 결론
 
@@ -83,7 +84,7 @@
 
 ![블록도](https://drive.google.com/uc?id=1X1HImBXeP3Eln_CTB9PZ8YDvePi5ByvY)
 
-
+***
 
 # Ⅱ. 본론
 ## 1. Android Native App
@@ -173,6 +174,92 @@ Kotlin은 또한 JAVA 언어와 100% 상호 호환이 됩니다.
 Kotlin 공식 블로그에 의하면, Kotlin의 목표는 풀스택 웹 개발, Android와 iOS앱, 그리고 임베디드와 IoT등 모든 개발을 다양한 플랫폼에서 Kotlin으로만 개발할 수 있도록 하는 것이라고 한만큼 Kotlin은 꾸준히 영역을 넓혀가며 발전해가고있는 추세입니다.
 
 저희가 Android 개발을 들어간 시점에는 Kotlin이 발표되지 않았었고, 얼마 전까지만 해도 참고할만한 소스가 많지 않았기에 저희 프로젝트에는 적용하지 않았지만, 앞으로 Android를 다루는 개발자라면 Kotlin의 사용법을 익히는 것은 필수라 할 수 있겠습니다!
+
+***
+## 2. Tensorflow를 이용한 입구 이미지 분석
+
+### 1) Tensorflow 란
+
+![](https://drive.google.com/uc?id=1nHTlL8EJM1oBeNXOdluRqm0BFeOOFMhq)
+
+구글에서 제공하는 Deep Learning 라이브러리인 Tensorflow 한번쯤은 다들 들어보셨을 거라 생각해요! Tensorflow는 구글 브레인팀에서 만든 오픈소스 소프트웨어 라이브러리로 머신러닝을 위해 만들어졌어요. Tensorflow는 안드로이드와 iOS 같은 모바일 환경은 물론 리눅스, MacOS의 데스크탑이나 서버 시스템에도 구동될 수 있어요. 데이터 플로우 그래프(Data Flow Graph) 방식을 사용했는데, 데이터 플로우 그래프는 수학 계산과 데이터의 흐름을 노드(Node) 와 엣지(Edge)를 사용한 방향 그래프(Directed Graph)로 표현해요. 노드는 수학적 계산, 데이터 입출력, 그리고 데이터의 읽기 저장 등의 작업을 수행하고 엣지는 노드들 간 데이터의 입출력 관계를 나타냅니다. 엣지는 동적 사이즈의 다차원 데이터 배열을 실어나르는데, 이 다차원 데이터 배열을 텐서(Tensor)라고 합니다. 여기서 Tensorflow라는 이름이 지어졌습니다. 
+
+#### Tensorflow 특징
+* 	데이터 플로우 그래프를 통한 풍부한 표현력
+* 	코드 수정 없이 CPU/GPU 모드로 동장
+* 	아이디어 테스트에서 서비스 단계까지 이용 가능
+* 	계산 구조와 목표 함수만 정의하면 자동으로 미분 계산을 처리
+* 	Python/C++를 지원하며, SWIG를 통해 다양한 언어 지원 가능
+
+#### Tensorflow 설치 과정
+
+* 	UNIX 계열 OS (Linux/Max OSX)
+* 	GPU버전은 Linux 만 지원
+
+
+#### ① PIP 설치
+
+![](https://drive.google.com/uc?id=1Qi5KsTPl1wFX1FMYYOe74_tG8hBmv6bs)
+
+텐서플로우를 설치하기에 앞서 PIP를 설치 해야 합니다.
+
+#### ② Tensorflow 설치
+
+![](https://drive.google.com/uc?id=1VAY513MJ-3gOvvvkIYIkO59qxb3DoL0P)
+
+텐서플로우 파일 받을 주소를 세팅합니다.
+
+![](https://drive.google.com/uc?id=1vKXCKq3OfEBRQvH3rGHTZx2sZi6njJYu)
+
+그 다음, 텐서플로우를 설치합니다.
+
+#### ③ 테스트 코드
+
+![](https://drive.google.com/uc?id=1nP-3pwezx6SwzipQAS7yf8dDxPs4QizN)
+
+![](https://drive.google.com/uc?id=1RL6IN_FeJqBaLKWnyq_6N5kIPedHgSug)
+
+
+### 2) Inception V3란
+
+Inception V3는 ImageNet의 데이터를 사용하여 훈련된 구글이 개발한 이미지 인식의 가장 최신 모델이에요. ImageNet은 구조화된 이미지 데이터베이스라고 생각하시면 되요.
+
+Inception V3 모델을 다운받은 뒤 사진을 인풋으로 주어 분류합니다. 
+
+![](https://drive.google.com/uc?id=11xsTsWNGK-Mx5SizsNClLDkSLrDUaIiD)
+
+![](https://drive.google.com/uc?id=1jeoUmxeZiNaZOCZbyc68fVDrS8GhcBJi)
+
+위의 그림을 보면 더 이해가 쉬울 텐데요, Inception V3 가 제공하는 이미지 분류 라벨과 퍼센트로 각각 나타나게 됩니다. 이미 학습이 되어있는 모델이기 때문에 단순히 사진을 인풋으로 주는 것만으로 위와 같은 결과를 얻을 수 있습니다. 저희의 목적인 입구 판별을 위해서 미리 모아둔 입구 사진 약 1500장과 입구가 아닌 사진 약 1500장을 가지고 Inception V3 모델로 분류해 입구 사진일 때에 어떤 라벨이 높은 확률로 나타나는지 실험해 보았습니다. 그리고 입구가 아닌 사진들을 돌렸을 때도 동일하게 실험해보았어요.
+
+![](https://drive.google.com/uc?id=17oWG0rQaS8a31nwtUj5zTA3eicbELev1)
+
+입구 사진 1380개를 돌렸을 때 결과로 출력된 라벨들이 전체 사진에서 몇 퍼센트를 차지하는지, 그리고 나타나는 빈도수를 분석한 결과 다음과 같이 나타났습니다. 그리고 입구가 아닌 사진을 돌렸을 때 나타나는 라벨들도 함께 분석해 보았는데요, 입구 사진이 아님에도 불구하고 입구인 사진에서 많이 나타나는 라벨과 겹치는 것들이 있는 것을 볼 수 있습니다.
+저희가 실제 어플리케이션에 사용한 Inception V3 그래프는 기존의 약 만 개 라벨을 가진 모델이 아니라 좀더 속도를 낼 수 있기 위해서 천 개의 라벨을 가진 그래프를 사용했는데요, 아래 사진은 입구에 해당되는 라벨을 천 개 모델의 라벨에 적용시켜 최종적으로 걸러진 입구 라벨을 보여줍니다. 
+
+![](https://drive.google.com/uc?id=1NUX3loRfJ75M82ur_xC8kfXM7Pmpt8m5)
+
+### 3) 안드로이드와 Tensorflow 연동
+
+안드로이드 스튜디오에서 작업하던 기존 애플리케이션을 봅니다. Assets 폴더를 생성해 준 뒤 그래프 라벨 정보를 담은 imagenet_comp_graph_label_strings.txt 파일과 Inception V3 그래프 파일은 tensorflow_inception_graph.pb를 다음과 같이 넣어줍니다.
+
+![](https://drive.google.com/uc?id=1ianJ_Z3q18R4AMONi_E2C5xgieueSILb)
+
+그래프 이외의 소스 코드는 [TensorFlowMachineLearningExample](그래프 이외의 소스 코드는 https://github.com/MindorksOpenSource/AndroidTensorFlowMachineLearningExample 여기를 참고 했으니 더 궁금한 게 있으시다면 여기를 참고해주세요! 필요한 소스 코드와 그래프 파일을 갖추면 이제 안드로이드에서 사용할 준비가 완료되었습니다!) 여기를 참고 했으니 더 궁금한 게 있으시다면 여기를 참고해주세요! 필요한 소스 코드와 그래프 파일을 갖추면 이제 안드로이드에서 사용할 준비가 완료되었습니다!
+
+### 4) 이미지 분류 알고리즘
+
+준비가 되었다면 구체적으로 시설에 대한 이미지를 어떻게 가져오는지 설명해 드리겠습니다. HTML parsing을 통해 검색하고자 하는 시설의 이미지 url들을 구글 이미지 검색으로 가져옵니다. 그리고 그 url들을 값으로 입력 받아 Bitmap 형식으로 바꾼 뒤 Inception 모델을 거쳐 사진에 해당되는 라벨들을 가져옵니다. 아래는 사진의 라벨들을 어떻게 입구 사진으로 판별하는지에 대한 알고리즘 시각화 자료입니다.
+
+![](https://drive.google.com/uc?id=14LDoepUK6dHR_6TaTxc-RcAKwotFLrjT)
+![](https://drive.google.com/uc?id=11DKUP5OXCkHSFdHd8OvHYfAhITWcvcvd)
+![](https://drive.google.com/uc?id=1XxCXhhKYoPkigWBg2oi31Va5R2sZs5RQ)
+
+이와 같은 과정을 거쳐 해당 사진이 입구 사진 혹은 건물 사진인지를 판별하여 사용자에게 보여주게 됩니다.
+
+![](https://drive.google.com/uc?id=1qfp3NUdVellspcou9-vJyyLdsre4mxes)
+
+지금 까지 어플리케이션에서 이미지 분석 부분을 알아보았는데요, 다음으로 리뷰를 보겠습니다
 
 ## 3. 리뷰 작성 기능
 Wheelric의 두 번째 기능은 리뷰 작성 기능입니다. 작성된 정보를 체계적으로 관리하기 위해서 데이터베이스 시스템을 이용하는데요. 이 시스템은 서버 안에 설치되어, 어플리케이션과 실시간으로 상호작용하게 됩니다.
@@ -281,4 +368,5 @@ Ex. /var/www/html/getReview.php
 ![](https://drive.google.com/uc?id=17g4f6dALvv2aTyCZEErFbyb_pGEyElD1)
 
 ***
+
 
