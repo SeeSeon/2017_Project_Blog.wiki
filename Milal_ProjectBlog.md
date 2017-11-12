@@ -176,6 +176,7 @@ Kotlin 공식 블로그에 의하면, Kotlin의 목표는 풀스택 웹 개발, 
 저희가 Android 개발을 들어간 시점에는 Kotlin이 발표되지 않았었고, 얼마 전까지만 해도 참고할만한 소스가 많지 않았기에 저희 프로젝트에는 적용하지 않았지만, 앞으로 Android를 다루는 개발자라면 Kotlin의 사용법을 익히는 것은 필수라 할 수 있겠습니다!
 
 ***
+
 ## 2. Tensorflow를 이용한 입구 이미지 분석
 
 ### 1) Tensorflow 란
@@ -245,7 +246,7 @@ Inception V3 모델을 다운받은 뒤 사진을 인풋으로 주어 분류합�
 
 ![](https://drive.google.com/uc?id=1ianJ_Z3q18R4AMONi_E2C5xgieueSILb)
 
-그래프 이외의 소스 코드는 [TensorFlowMachineLearningExample](그래프 이외의 소스 코드는 https://github.com/MindorksOpenSource/AndroidTensorFlowMachineLearningExample 여기를 참고 했으니 더 궁금한 게 있으시다면 여기를 참고해주세요! 필요한 소스 코드와 그래프 파일을 갖추면 이제 안드로이드에서 사용할 준비가 완료되었습니다!) 여기를 참고 했으니 더 궁금한 게 있으시다면 여기를 참고해주세요! 필요한 소스 코드와 그래프 파일을 갖추면 이제 안드로이드에서 사용할 준비가 완료되었습니다!
+그래프 이외의 소스 코드는 [TensorFlowMachineLearningExample](https://github.com/MindorksOpenSource/AndroidTensorFlowMachineLearningExample)여기를 참고 했으니 더 궁금한 게 있으시다면 여기를 참고해주세요! 필요한 소스 코드와 그래프 파일을 갖추면 이제 안드로이드에서 사용할 준비가 완료되었습니다!
 
 ### 4) 이미지 분류 알고리즘
 
@@ -366,6 +367,7 @@ Ex. /var/www/html/getReview.php
 ![](https://drive.google.com/uc?id=1JwTr2jLix4Yi_nOvH6N2-8HZ-DFQtdBc)
 
 ![](https://drive.google.com/uc?id=17g4f6dALvv2aTyCZEErFbyb_pGEyElD1)
+
 
 ***
 
