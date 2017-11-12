@@ -222,11 +222,11 @@ Kotlin 공식 블로그에 의하면, Kotlin의 목표는 풀스택 웹 개발, 
 
 ![](https://drive.google.com/uc?id=1MOkqVJJ-yBu-FF1WxJ02Z1bP0F28Pd5j)
 
-텐서플로우 파일 받을 주소를 세팅합니다.
+텐서플로우 파일 받을 주소를 세팅합니다. Python 버전에 따라 맞추어 골라주면 됩니다.
 
 ![](https://drive.google.com/uc?id=1bv8rcvkdvYb03kL7vQoAIp5YXL4gd8f_)
 
-그 다음, 텐서플로우를 설치합니다.
+그 다음, 텐서플로우를 설치합니다. 
 
 #### ③ 테스트 코드
 
@@ -234,7 +234,7 @@ Kotlin 공식 블로그에 의하면, Kotlin의 목표는 풀스택 웹 개발, 
 
 ![](https://drive.google.com/uc?id=1RL6IN_FeJqBaLKWnyq_6N5kIPedHgSug)
 
-(출저: http://blog.danggun.net/4064)
+(출처: http://blog.danggun.net/4064)
 
 ### 2) Inception V3란
 
