@@ -188,5 +188,13 @@ AWS(Amazon Web Service)는 다양한 서비스를 제공하며, EC2 인스턴스
 그런데, 혹시 Eclipse를 사용해서 서버의 mysql과 연동되는 console 프로그램을 작성해보셨나요? 
 이클립스+ Java 환경에서는 JDBC라이브러를 사용, 웹서버를 쓰지 않고 아래와 같이 바로 mysql과 연동하셨을겁니다. 
 
-![(Json 예시)](https://lh4.googleusercontent.com/Fr7idjS9rEWvcprByKrgENuGT6pNCP1MfeuxrZ9VWcSi9ic60bgf5r1hG4ikIwJTUcu3rAJGD7eF4CAQ61Hx=w666-h635)
+![](https://lh4.googleusercontent.com/Fr7idjS9rEWvcprByKrgENuGT6pNCP1MfeuxrZ9VWcSi9ic60bgf5r1hG4ikIwJTUcu3rAJGD7eF4CAQ61Hx=w666-h635)
+
+그렇다면 웹서버, 왜 써야할까요?
+바로, **안드로이드의 경우, 보안의 이유로 외부 라이브러리와의 직접 연동을 막아놨기때문입니다.** 그래서 중간에 웹서버를 한번 거쳐서 정보를 꺼내옵니다.
+![](https://lh3.googleusercontent.com/wz8fa5H_P7u-mjIhtEDX5eeUuKfP53h5zbizb9CC9F-LRHBgCMpnRG1oJTYUBfwoAkIIj1nIpOocXxLR1fAN=w666-h635-rw)
+
+Java 코드로 Http 요청을 보내면, Apache 웹서버는 요청받은 php 파일을 읽고, 이에 대한 응답으로 Json 포멧의 데이터를 위와 같이 보냅니다. 위의 json 데이터는 파싱된 형태이며, 실제 가장 처음에 받아지는 데이터의 형태는 아래와 같이 괄호로 중첩되서 나타납니다.
+![](https://lh3.googleusercontent.com/mpYesM4VrRGGcDPOk7BqW3LtbZNP0PkLpu2d8NeNnwu9R5vX3svJCtMeniSKn7YpWlLnO736HY2LR1ZCWpUi=w666-h635)
+
 
