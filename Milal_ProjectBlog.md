@@ -13,12 +13,14 @@
 #### 1. Android native 플랫폼
  - 왜 네이티브 앱 일까?
  - Android 플랫폼의 변화: 이젠 Kotlin
-#### 2. 이미지 분석 기능
+#### 2. Web Crawling 기술
+ - Json, Jsoup
+#### 3. 이미지 분석 기능
  - Tensorflow란
  - Inception V3
  - Android와 Tensorflow 연동
  - 이미지 분류 알고리즘
-#### 3. 리뷰 작성 기능
+#### 4. 리뷰 작성 기능
  - 안드로이드 & 데이터 베이스 연동방법
  - 주요 코드
 
@@ -123,8 +125,11 @@ Android 어플리케이션을 개발하는 언어를 JAVA로 알고계시는 분
 ![](https://drive.google.com/uc?id=1puQ88rnZg6fQl-F1v81R2BmiDgGOGKLn) 
 
 Kotlin은 JetBrains사에서 만든 오픈소스 개발 언어입니다. Kotlin의 장점은 간결함, 안전함, 다재다능함, 호환성등을 들 수 있습니다. Java로 개발하는 것보다 코드의 양이 줄어들고, 널 포인트 예외(NullPointerExceptions)에 대한 안전성이 증가합니다.
+또한 Java와 함께 사용할 수 있고, JVM이 실행할 수 있는 바이트 코드로 컴파일이 됩니다. 
 
-Java에서 다음과 같이 구현되었던 코드가
+Kotlin의 장점에 대해 코드를 통해 간단히 살펴보겠습니다.
+
+Java에서는 Click시에 doSomething()을 하는 버튼을 구현할 때, 다음과 같이 썼다면
 
 ```
 button.setOnClickListener(new View.OnClickListener(){
@@ -139,6 +144,7 @@ button.setOnClickListener(new View.OnClickListener(){
 
 });
 ```
+(생성자 new를 이용하여 리스너를 만들고, 그 안에 메소드를 정의하는 방식)
 
 ```
 button.setOnClickListener { 
@@ -147,10 +153,22 @@ button.setOnClickListener {
 }
 ```
 
-Kotlin에서는 이렇게 간결하게 바뀔 수 있죠!
+Kotlin에서는 이렇게 바뀝니다. 훨씬 직관적이고 간결하죠!
 
-Kotlin은 또한 JAVA 언어와 100% 상호 호환이 됩니다.
+또한 Kotlin에서는 ?를 통해 nullable 조건을 달 수 있도록 함으로써 null안정성을 증가시켰습니다.
 
+```
+val maybeString: String? = “Hello"
+
+maybeString?.length
+```
+_(출처: https://academy.realm.io/kr/posts/kotlin-does-java-droidcon-boston-2017-gonda)_
+
+물음표는 바로 'null일 수 있다' 는 것을 말합니다. 
+이렇게 쓸 경우 객체가 null이 아닌 경우 .length를 호출하고, 아니면 null을 반환합니다.
+
+Java와의 호환도 완벽합니다.
+아래와 같이 Kotlin의 메소드를 그대로 Java에서 call하거나, 그 반대도 가능합니다.
 
 ```
 // Calling Java code from Kotlin
@@ -184,14 +202,81 @@ public class JavaClass {
 }
 ```
 
-
 Kotlin 공식 블로그에 의하면, Kotlin의 목표는 풀스택 웹 개발, Android와 iOS앱, 그리고 임베디드와 IoT등 모든 개발을 다양한 플랫폼에서 Kotlin으로만 개발할 수 있도록 하는 것이라고 한만큼 Kotlin은 꾸준히 영역을 넓혀가며 발전해가고있는 추세입니다.
 
 저희가 Android 개발을 들어간 시점에는 Kotlin이 발표되지 않았었고, 얼마 전까지만 해도 참고할만한 소스가 많지 않았기에 저희 프로젝트에는 적용하지 않았지만, 앞으로 Android를 다루는 개발자라면 Kotlin의 사용법을 익히는 것은 필수라 할 수 있겠습니다!
 
+
+## 2. Web Crawling 기술
+### 1) Web Crawling이란
+
+웹 크롤링이란 컴퓨터 소프트웨어 기술로 웹 사이트들에서 원하는 정보를 추출하는 것을 의미합니다.
+
+웹은 기본적으로 HTML 형태로 되어 있습니다. 그렇기에 태그를 이용하여 정형화 되어있고, 규칙성이 있습니다. 이러한 규칙을 분석하여 우리가 원하는 정보만을 뽑아오는 것입니다.
+
+저희 프로젝트에서는 공공사이트를 크롤링 하여, 휠체어 사용자들이 필요로 하는 정보만을 어플리케이션에 나타내어 주기 위해 이 기술을 사용하였습니다. 
+광역시 같은 대도시에서는 지방자치단체에서 휠체어 사용자들을 위한 시설정보를 제공하는 웹페이지를 운영하는 곳이 있는데요, (대표적으로 서울특별시의 ‘함께 서울(http://disability.seoul.go.kr)’, 대한민국 관광공사의 ‘대한민국 구석구석(http://korean.visitkorea.or.kr)’, 대구광역시의 ‘휠체어로 즐기는 대구관광(http://wheeltour.or.kr)’, 울산시의 ‘장애인편의시설 정보 검색(http://usbf.kr)’ 등) 
+
+이러한 사이트를 뒤져 사용자가 원하는 시설에 대한 정보가 있을 시, 정보를 Json형태로 크롤링하여 가져와서 파싱하고, 필요한 정보만을 가공하여 제공하는 것입니다.
+
+간단한 예시를 통해 어떻게 웹에서 정보를 가져오는 지를 살펴볼게요.
+
+### 2) Jsoup 사용법
+
+Java에는 Jsoup라는 파싱 라이브러리를 제공합니다. 
+
+```
+// 간략화된 GET, POST
+
+Document google1 = Jsoup.connect("http://www.google.com").get();
+
+Document google2 = Jsoup.connect("http://www.google.com").post();
+
+
+// Response로부터 Document 얻어오기
+
+Connection.Response response = Jsoup.connect("http://www.google.com")
+
+                                    .method(Connection.Method.GET)
+
+                                    .execute();
+
+Document google3 = response.parse();
+```
+
+Connect를 이용하여 URL에 접속하고 정보를 Get이나 Post 메소드를 사용하여 Document를 얻어옵니다.
+이렇게 하지 않고 Response를 사용하여 받아올 수도 있지요.
+
+```
+Document document = response.parse();
+
+String html = document.html();
+
+String text = document.text();
+
+```
+
+Document는 text()나 html()이라는 메소드를 이용하여 쉽게 String으로 가져올 수 있습니다.
+
+html()을 사용하면 개발자 모드에서 볼 수 있는 것과 같은 페이지의 html 태그와 그 안의 content를 그대로 가져오게 되고요,
+text()를 사용하면 태그 사이의 문자열만을 가져옵니다.
+
+특정한 html요소를 얻어오려면, select("query") 메소드를 사용합니다.
+
+```
+Document googleDocument = response.parse();
+
+Element btnK = googleDocument.select("input[name=btnK]").first();
+
+String btnKValue = btnK.attr("value");
+
+```
+
+(출처: http://partnerjun.tistory.com/42)
+
 ***
 
-## 2. Tensorflow를 이용한 입구 이미지 분석
+## 3. Tensorflow를 이용한 입구 이미지 분석
 
 ### 1) Tensorflow 란
 
@@ -278,7 +363,7 @@ Inception V3 모델을 다운받은 뒤 사진을 인풋으로 주어 분류합�
 
 ***
 
-## 3. 리뷰 작성 기능
+## 4. 리뷰 작성 기능
 Wheelric의 두 번째 기능은 리뷰 작성 기능입니다. 작성된 정보를 체계적으로 관리하기 위해서 데이터베이스 시스템을 이용하는데요. 이 시스템은 서버 안에 설치되어, 어플리케이션과 실시간으로 상호작용하게 됩니다.
 이번 파트에서는 **안드로이드와 DB를 연동하는 방법**을 알아보겠습니다.
 
@@ -384,9 +469,11 @@ Ex. /var/www/html/getReview.php
 
 ![](https://drive.google.com/uc?id=17g4f6dALvv2aTyCZEErFbyb_pGEyElD1)
 
-#### Ⅲ. 결론
+***
+
+# Ⅲ. 결론
 
 시선에서 오랜 기간 프로젝트를 수행해오면서 가장 많이 했던 고민은 **새로운 기술에 대한 욕심**과 **실질적 사용자의 필요** 를 절충하는 일이었습니다. 사용자의 입장에 맞추다보니, 생각보다 결과물이 다른 프로젝트처럼 **우와!** 탄성이 나오지 않는 단순한 구조로 보여 속상함을 느낄 경우도 많았습니다. 
 
-하지만 프로젝트를 마무리하며 든 생각은 그래도 참 뿌듯하다는 점입니다. 세상에 소망을 싹 틔우는 한 톨의 밀알이 되고자, 시작한 프로젝트이기에, 사용자분의 **고맙**다는 말 한마디에 **저희는 오늘도 보람찹니다. 감사합니다.**
+하지만 프로젝트를 마무리하며 든 생각은 그래도 참 뿌듯하다는 점입니다. 세상에 소망을 싹 틔우는 한 톨의 밀알이 되고자, 시작한 프로젝트이기에, 사용자분의 **고맙다***는 말 한마디에 **저희는 오늘도 보람찹니다. 감사합니다.**
 
