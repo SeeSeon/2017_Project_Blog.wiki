@@ -188,5 +188,5 @@ AWS(Amazon Web Service)는 다양한 서비스를 제공하며, EC2 인스턴스
 그런데, 혹시 Eclipse를 사용해서 서버의 mysql과 연동되는 console 프로그램을 작성해보셨나요? 
 이클립스+ Java 환경에서는 JDBC라이브러를 사용, 웹서버를 쓰지 않고 아래와 같이 바로 mysql과 연동하셨을겁니다. 
 
-![(출처: https://m.blog.naver.com/PostView.nhn?blogId=alice_k106&logNo=220504885730&proxyReferer=https%3A%2F%2Fwww.google.co.kr%2F)](https://lh4.googleusercontent.com/Fr7idjS9rEWvcprByKrgENuGT6pNCP1MfeuxrZ9VWcSi9ic60bgf5r1hG4ikIwJTUcu3rAJGD7eF4CAQ61Hx=w666-h635)
+![(Json 예시)](https://lh4.googleusercontent.com/Fr7idjS9rEWvcprByKrgENuGT6pNCP1MfeuxrZ9VWcSi9ic60bgf5r1hG4ikIwJTUcu3rAJGD7eF4CAQ61Hx=w666-h635)
 
