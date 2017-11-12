@@ -117,7 +117,8 @@ Kotlin은 JetBrains사에서 만든 오픈소스 개발 언어입니다. Kotlin�
 
 Java에서 다음과 같이 구현되었던 코드가
 
-`button.setOnClickListener(new View.OnClickListener(){
+```
+button.setOnClickListener(new View.OnClickListener(){
 
     @Override
 
@@ -127,12 +128,16 @@ Java에서 다음과 같이 구현되었던 코드가
 
     }
 
-});`
+});
+```
 
 
-`button.setOnClickListener { `
-`doSomething()`
-`}`
+```
+button.setOnClickListener { 
+
+        doSomething()
+}
+``
 
 
 Kotlin에서는 이렇게 간결하게 바뀔 수 있죠!
@@ -140,35 +145,37 @@ Kotlin에서는 이렇게 간결하게 바뀔 수 있죠!
 Kotlin은 또한 JAVA 언어와 100% 상호 호환이 됩니다.
 
 
-`// Calling Java code from Kotlin`
+```
+// Calling Java code from Kotlin
 
-`class KotlinClass {`
+class KotlinClass {
 
-    `fun kotlinDoSomething() {`
+    fun kotlinDoSomething() {
 
-        `val javaClass = JavaClass()`
+        val javaClass = JavaClass()
 
-        `javaClass.javaDoSomething()`
+        javaClass.javaDoSomething()
 
-        `println(JavaClass().prop)`
+        println(JavaClass().prop)
 
-    `}`
-`}`
+    }
+}
 
-`==================================`
+==================================
 
-`// Calling Kotlin code from Java`
+// Calling Kotlin code from Java
 
-`public class JavaClass {`
+public class JavaClass {
 
-    `public String getProp() { return "Hello"; }`
+    public String getProp() { return "Hello"; }
 
-    `public void javaDoSomething() {`
+    public void javaDoSomething() {
 
-        `new KotlinClass().kotlinDoSomething();`
+        new KotlinClass().kotlinDoSomething();
 
-    `}`
-`}`
+    }
+}
+```
 
 
 Kotlin 공식 블로그에 의하면, Kotlin의 목표는 풀스택 웹 개발, Android와 iOS앱, 그리고 임베디드와 IoT등 모든 개발을 다양한 플랫폼에서 Kotlin으로만 개발할 수 있도록 하는 것이라고 한만큼 Kotlin은 꾸준히 영역을 넓혀가며 발전해가고있는 추세입니다.
