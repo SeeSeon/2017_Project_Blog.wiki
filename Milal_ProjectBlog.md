@@ -131,14 +131,12 @@ button.setOnClickListener(new View.OnClickListener(){
 });
 ```
 
-
 ```
 button.setOnClickListener { 
 
         doSomething()
 }
-``
-
+```
 
 Kotlin에서는 이렇게 간결하게 바뀔 수 있죠!
 
