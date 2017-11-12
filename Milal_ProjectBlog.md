@@ -116,8 +116,7 @@ Kotlin은 JetBrains사에서 만든 오픈소스 개발 언어입니다. Kotlin�
 
 Java에서 다음과 같이 구현되었던 코드가
 
-`
-button.setOnClickListener(new View.OnClickListener(){
+`button.setOnClickListener(new View.OnClickListener(){
 
     @Override
 
@@ -127,18 +126,19 @@ button.setOnClickListener(new View.OnClickListener(){
 
     }
 
-});
-`
+});`
 
-`
-button.setOnClickListener { 
+
+`button.setOnClickListener { 
 doSomething()
-}
-` 
+}`
+
 
 Kotlin에서는 이렇게 간결하게 바뀔 수 있죠!
 
 Kotlin은 또한 JAVA 언어와 100% 상호 호환이 됩니다.
+
+
 
 `
 // Calling Java code from Kotlin
@@ -171,6 +171,8 @@ public class JavaClass {
     }
 }
 `
+
+
 Kotlin 공식 블로그에 의하면, Kotlin의 목표는 풀스택 웹 개발, Android와 iOS앱, 그리고 임베디드와 IoT등 모든 개발을 다양한 플랫폼에서 Kotlin으로만 개발할 수 있도록 하는 것이라고 한만큼 Kotlin은 꾸준히 영역을 넓혀가며 발전해가고있는 추세입니다.
 
 저희가 Android 개발을 들어간 시점에는 Kotlin이 발표되지 않았었고, 얼마 전까지만 해도 참고할만한 소스가 많지 않았기에 저희 프로젝트에는 적용하지 않았지만, 앞으로 Android를 다루는 개발자라면 Kotlin의 사용법을 익히는 것은 필수라 할 수 있겠습니다!
@@ -202,7 +204,73 @@ Java 코드로 Http 요청을 보내면, Apache 웹서버는 요청받은 php �
 ### 2) 주요 코드
 MySQL과의 연동 위주로 이야기해보겠습니다.
 
-데이터 읽기
+#### 데이터 읽기 - (1) 자바코드
+
+![](https://drive.google.com/uc?id=1Cy9RBDilRKDeZg3AQ1_cvAdhRxL9N0iD)
+
+![](https://drive.google.com/uc?id=1ao0IkSMkKlVCBR4M8HaSWxFYx8xAReLT)
+
+ (위의 서버 주소는 현재 밀알팀의 서버 주소와 다릅니다.)
+이때 php 파일은 EC2 서버의 /var/html/www/html/에 저장됩니다. 
+Ex. /var/www/html/getReview.php
+
+#### 데이터 읽기 - (2) php코드
+
+![](https://drive.google.com/uc?id=1ZhNesQuffRX7_x86QxOnzSKI-dA5qI5b)
+
+![](https://drive.google.com/uc?id=19QnLJG9rHT1GJsZFajn5DswdCkiCMHbE)
+
+
+#### 데이터 쓰기
+데이터쓰기는 데이터 읽기와 방법이 거의 같습니다. 다른 점은 2가지입니다.
+
+-	자바 코드 상의 URL
+
+기존에는 php 파일명으로 주소가 끝났다면, 이번에는 아래와 같이, 데이터베이스에 기록하고자하는 파라메터를 추가합니다.
+
+`signUp.php?ID=" + id +"&nick="+nick,`
+
+-	Php 파일 안의 쿼리문
+
+![](https://drive.google.com/uc?id=1Lx1iXraSfRjuJn0k321jIOcrERLO9nPh)
+
+### 3) 데이터베이스 연동시 주의 사항: 인코딩
+
+많은 주의사항이 있겠지만, 제 경우 가장 애를 먹었던 경우는 인코딩이었습니다.
+한글 데이터의 깨짐을 방지하기 위해 몇가지 설정이 필요합니다.
+
+-	/etc/mysql/my.cnf 수정
+
+`[client]`
+`default-character-set=utf8`
+
+`[mysql]`
+`default-character-set=utf8`
+
+`[mysqld]`
+`collation-server = utf8_unicode_ci`
+`init-connect='SET NAMES utf8'`
+`character-set-server = utf8`
+(출처: https://nesoy.github.io/articles/2017-05/mysql-UTF8)
+
+
+*기존의 Database나 table의 charset은 변경되는것이 아니기 때문에 직접 변경 필요
+
+`ALTER DATABASE [DB명] DEFAULT CHARACTER SET utf8;`
+`ALTER TABLE [테이블 명] CONVERT TO CHARACTER SET utf8;`
+
+이후 mysql 재시작 해줘야 한다. 
+
+
+-	자바 코드단
+
+![](https://drive.google.com/uc?id=1Y3XmIqqlsyZx9P6H6eJGFegnU0yXoMWs)
+
+-	Php 파일 
+
+![](https://drive.google.com/uc?id=1JwTr2jLix4Yi_nOvH6N2-8HZ-DFQtdBc)
+
+![](https://drive.google.com/uc?id=17g4f6dALvv2aTyCZEErFbyb_pGEyElD1)
 
 ***
 
