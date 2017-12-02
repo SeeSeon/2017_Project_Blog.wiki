@@ -72,7 +72,9 @@ XMLParser는 URL을 이용해서 XMLPullParser 객체를 반환한다. 이 반�
 <br>
 ------------코드사진------------
 <br><br>
-BusStationXMLParser는 XMLParser에서 가지고 온 버스 정류장의 정보를 이용해서 원하는 값을 BusStationDatas 객체에 저장해서 리스트를 만든다. 생성자로 handler를 받는데 쓰레드를 사용했기 때문에 파싱이 끝난 후 Activity 에 끝났다는 것을 전달하기 위해서다. 또한 부모 class인 getXMLParser(“utf-8”)을 이용해서 XMLPullParser객체를 받아오고 있다. 34번 째 줄은 getEventType()를 사용해서 현재 사건인지를 조사하며, 여기서 얻은 정보는 START_DOCUMENT(문서 처음), END_DOCUMENT(문서 끝), START_TAG(태그의 시작(<tag>), END_TAG(</tag>), TEXT(데이터)중 하나가 될것이다. 35번째 줄의 tagIdentifier는 각 태그를 식별하고 해당 태그의 데이터를 가져오기 위한 변수이다. 그리고 파란색 박스 안에 있는 next 에서드를 사용해서 다음 사건을 조사하면서 문서를 처음부터 순회한다. getName 메서드는 태그를 가져오고, getText는 데이터를 가지고 온다. parsing이 끝나면 handler에게 empty message를 보낸다.
+BusStationXMLParser는 XMLParser에서 가지고 온 버스 정류장의 정보를 이용해서 원하는 값을 BusStationDatas 객체에 저장해서 리스트를 만든다. 생성자로 handler를 받는데 쓰레드를 사용했기 때문에 파싱이 끝난 후 Activity 에 끝났다는 것을 전달하기 위해서다. 또한 부모 class인 getXMLParser(“utf-8”)을 이용해서 XMLPullParser객체를 받아오고 있다.
+<br><br>
+34번 째 줄은 getEventType()를 사용해서 현재 사건인지를 조사하며, 여기서 얻은 정보는 START_DOCUMENT(문서 처음), END_DOCUMENT(문서 끝), START_TAG(태그의 시작(<tag>), END_TAG(</tag>), TEXT(데이터)중 하나가 될것이다. 35번째 줄의 tagIdentifier는 각 태그를 식별하고 해당 태그의 데이터를 가져오기 위한 변수이다. 그리고 파란색 박스 안에 있는 next 에서드를 사용해서 다음 사건을 조사하면서 문서를 처음부터 순회한다. getName 메서드는 태그를 가져오고, getText는 데이터를 가지고 온다. parsing이 끝나면 handler에게 empty message를 보낸다.
 <br><br>
 실제 받아오는 버스 정류장 정보에 대해서는 다음과 같다.
 <br>
@@ -87,7 +89,8 @@ BusStationXMLParser는 XMLParser에서 가지고 온 버스 정류장의 정보�
 해당 정류장에 음성으로 입력한 버스가 있는 경우에는 “○○○번 버스가 △분 후 도착합니다”라는 문구가 중간 text창에 띄워지는 동시에 음성으로 안내된다. 만약 음성으로 입력한 버스가 해당 정류장에 서지 않는 버스이거나, 예상 소요 시간이 너무 길어 버스 정보가 존재하지 않는 경우에는 “잘못된 버스 번호이거나 버스 정보가 존재하지 않습니다”라는 문구가 보여지는 동시에 이 문구 또한 음성으로 안내된다.
 
 ### Ⅱ. Google Speech를 이용한 음성인식 및 음성안내
- 예상 구글 안드로이드에서 제공하는 google speech API를 통해 버스 도착 안내에 필요한 정보를 시각장애인에게 음성으로 입력 받고, 음성으로 출력할 수 있다. 안드로이드 자체에서 제공하는 google speech API를 이용함으로써, 안드로이드 기기의 설정-일반-접근성 탭에서 기능 활성화를 조정할 수 있다. 또한, APK 내에 API를 넣음으로써, 어플리케이션이 android speech 기능을 사용할 수 있게 한다. <br>
+ 예상 구글 안드로이드에서 제공하는 google speech API를 통해 버스 도착 안내에 필요한 정보를 시각장애인에게 음성으로 입력 받고, 음성으로 출력할 수 있다. 안드로이드 자체에서 제공하는 google speech API를 이용함으로써, 안드로이드 기기의 설정-일반-접근성 탭에서 기능 활성화를 조정할 수 있다. 또한, APK 내에 API를 넣음으로써, 어플리케이션이 android speech 기능을 사용할 수 있게 한다.
+<br><br>
  이를 두가지로 나누어 설명하면 크게 STT(Speech To Text), TTS(Text To Speech)로 나눌 수 있다. 우선 STT는 사용자의 음성 입력을 스마트폰 화면상에 글자로 변환시켜주는 기능을 말한다. 본 어플리케이션에서는 사용자가 알고자 하는 버스의 번호를 음성으로 입력 받아 화면상에 나타내 준다. 다음으로 TTS는 화면상에 나타난 글자를 음성으로 읽어주는 기능이다. 입력 받은 번호에 해당하는 버스의 도착 안내 정보를 공공 데이터에서 받아오면, 이를 화면에 나타내게 된다. 이제 이 내용을 어플리케이션에서 음성으로 읽어주어 실시간 도착 정보를 들을 수 있게 되는 것이다.
 
 ***
