@@ -39,11 +39,11 @@
  앞서 언급되었던 **정보 부족**이라는 문제점을 극복하기 위해 우리는 이를 해결 할 수 있는 방안에 대해 생각해보게 되었습니다. 그러던 중 스마트폰을 통해 버스 도착 정보를 음성으로 들을 수 있도록 프로그램을 만들어보기로 했습니다!
 다양한 방법들 중 스마트폰을 선택하게 된 이유는 다음과 같습니다.
 <br><br>
-> ![4](https://drive.google.com/uc?id=1aISkwWpEqSLvhwhMFdE-JK1TncwUufoK)
+![4](https://drive.google.com/uc?id=1aISkwWpEqSLvhwhMFdE-JK1TncwUufoK)
 <br><br>
 스마트폰이 대중화되면서 시각장애인들도 스마트폰을 사용하는 비율이 높아지게 되었습니다. 이로써 시각장애인들이 스마트폰을 통해 많은 정보를 얻을 수 있게 되었다고 볼 수 있죠. 하지만 앞서 말씀드린 것과 같이, 여전히 대중교통을 이용하는 데에 있어서는 정보 파악에 부족함을 느낀다고 대답하였습니다.
 <br><br>
-> ![6](https://drive.google.com/uc?id=1rmWyjEFytKNLak8A2xnHIRAhFkC6HS5R)
+![6](https://drive.google.com/uc?id=1rmWyjEFytKNLak8A2xnHIRAhFkC6HS5R)
 ![7](https://drive.google.com/uc?id=1KoF4DkGTe45WXSZps2TVYx3kY_ELnKU3)
 <br><br>
 물론 아시다시피, 현재 마켓에는 스마트폰을 통해 버스 도착 정보를 얻을 수 있도록 많은 어플리케이션이 시중에 나와 있습니다. **그럼에도 불구하고** 시각 장애인들이 사용하기에는 작은 버튼과 글씨, 복잡한 인터페이스, 음성인식으로 검색 및 안내 불가 등 조작의 어려움이 있어 시각장애인들에게 충분한 정보를 제공해 줄 수 없다는 생각이 들었습니다.
@@ -87,20 +87,23 @@ BusStationXMLParser는 XMLParser에서 가지고 온 버스 정류장의 정보�
 <br><br>
 실제 받아오는 버스 정류장 정보에 대해서는 다음과 같습니다.
 <br>
+
 > ![12](https://drive.google.com/uc?id=1vp1IKfCdIHQRECkAIcL_Xh7J_ykfyYSW)
+
 <br><br>
 여기서 원하는 정보는 gpslati, gpslong, nodenm인데요! 파싱할 때도 다른 정보는 빼고, 저 태그의 데이터만 가지고 오면 됩니다. 그 결과는 다음과 같습니다.
 <br><br>
+
 > ![13](https://drive.google.com/uc?id=1OT3d6_kPOKcYWfHk-g283EerwnQSfYyn)
+
 <br><br>
-이처럼 공공데이터API는 tag의 데이터만 가져와 원하는 정보만을 얻을 수 있습니다.
+이처럼 **공공데이터API는 tag의 데이터만 가져와 원하는 정보만을 얻을 수 있습니다.**
 <br><br>
 
 ### Ⅱ. Google Speech를 이용한 음성인식 및 음성안내
  저희는 구글 안드로이드에서 제공하는 google speech API를 통해 버스 도착 안내에 필요한 정보를 시각장애인에게 음성으로 입력 받고, 음성으로 출력할 수 있도록 만들어보았습니다. 안드로이드 자체에서 제공하는 google speech API를 이용함으로써, 안드로이드 기기의 설정-일반-접근성 탭에서 기능 활성화를 조정할 수 있는데요. 이를 두가지로 나누어 설명하면 크게 STT(Speech To Text), TTS(Text To Speech)로 나눌 수 있습니다. 
-<br><br>
-#### -STT
 <br>
+#### -STT
 우선 STT는 사용자의 음성 입력을 스마트폰 화면상에 글자로 변환시켜주는 기능을 말합니다. 사용자가 알고자 하는 버스의 번호를 음성으로 입력 받아 화면상에 나타낼 수 있도록 STT를 사용하게 되었습니다. 
 <br><br>
 STT 기능이 구현되는 원리를 간략하게 설명하자면, 음성으로 입력한 input이 서버로 stream 되고, 이제 서버에서는 voice가 text로 변환되어 이를 app으로 되돌려 보내는 방식입니다.
@@ -108,11 +111,13 @@ STT 기능이 구현되는 원리를 간략하게 설명하자면, 음성으로 
 저는 STT와 TTS 기능을 사용하기 위해 이런 몇가지 instance를 만들었는데요, 각각의 쓰임을 간단히 주석으로 달아놓았습니다. 자세한 쓰임은 잠시 후 등장하니 그 때 설명하도록 하겠습니다.
 
 <br> 
+
 > ![19](https://drive.google.com/uc?id=1qw5vjcnYlx31RILKtucaLhb6YhvE9VVX)<br>
 
 정류장 인식 후에, 마이크 모양 버튼을 누르면 “버스 번호를 한 자리씩 숫자로 말씀하세요.”라는 말이 적힌 창이 뜨고 동시에 이 말을 음성으로 읽어줍니다. 그러면 이제 버스 번호를 한자리씩 숫자로 읽어주면 됩니다.
 
 <br>
+
 > ![20](https://drive.google.com/uc?id=1N_x0_oQiK3jRrhT48xCxgmcUZGMLIYy-)<br>
 
 btnSpeak이라는 이름의 이미지 버튼을 누르면 음성 입력을 받기 때문에 setOnClickListener로 음성 입력을 시작하도록 설정해 두었습니다.
@@ -122,11 +127,10 @@ btnSpeak이라는 이름의 이미지 버튼을 누르면 음성 입력을 받�
 
 <br>사용자에게 버스 번호 입력을 안내하는 음성이 나오고 나면, ‘딩동’ 하는 소리와 함께 음성 녹음이 시작됩니다. 아래에 보이는 promptSpeechInput() 에 해당하는 부분이지요. 사용자가 더 이상 말을 하지 않으면 자동으로 종료를 인식하고 또 다시 ‘딩동’소리와 함께 녹음은 종료됩니다. 찾아본 결과 약 2.75초 정도가 지나면 종료되어 있는 것으로 설정 되어있습니다.
 <br><br>![22](https://drive.google.com/uc?id=17enK12_kHXXk9NRfDSshQytZLurcLiDN)<br>
-여기서 입력 받은 버스 번호는 onActivityResult라는 object에서 stirng 변수 busnum에 저장되게 했습니다. 버스 도착 정보를 얻으려면 버스 정보를 넘겨야 하니까요..!
+여기서 입력 받은 버스 번호는 onActivityResult라는 object에서 stirng 변수 busnum에 저장되게 했습니다. 버스 도착 정보를 얻으려면 버스 정보를 넘겨야 하니까요..!<br>
 <br>![23](https://drive.google.com/uc?id=1oLHsNp6z_PqvaVa2mArdHY2I0reJrZeP)<br><br>
 
 #### -TTS
-<br>
 다음으로 TTS는 화면상에 나타난 글자를 음성으로 읽어주는 기능입니다. 사용자로부터 입력 받은 번호에 해당하는 버스의 도착 안내 정보를 공공 데이터에서 받아오면, 이를 화면에 나타내게 됩니다. 이것을 TTS기능을 사용해 음성으로 읽도록 하여 도착 정보를 들을 수 있게 했습니다.
 
 <br>![24](https://drive.google.com/uc?id=1r8xl_7vQaCGtIdXus_LFuEr73GHZC94v)<br>
