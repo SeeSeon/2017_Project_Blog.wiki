@@ -123,21 +123,29 @@ STT 기능이 구현되는 원리를 간략하게 설명하자면, 음성으로 
 btnSpeak이라는 이름의 이미지 버튼을 누르면 음성 입력을 받기 때문에 setOnClickListener로 음성 입력을 시작하도록 설정해 두었습니다.
 <br><br>(화면에 나타나는 창은 이런 모습입니다.)
 <br>
-> ![21](https://drive.google.com/uc?id=1tBuzGqBo-VDto4YT2fL9P-EN5x6WK8L8)<br>
+![21](https://drive.google.com/uc?id=1tBuzGqBo-VDto4YT2fL9P-EN5x6WK8L8)<br>
 
 <br>사용자에게 버스 번호 입력을 안내하는 음성이 나오고 나면, ‘딩동’ 하는 소리와 함께 음성 녹음이 시작됩니다. 아래에 보이는 promptSpeechInput() 에 해당하는 부분이지요. 사용자가 더 이상 말을 하지 않으면 자동으로 종료를 인식하고 또 다시 ‘딩동’소리와 함께 녹음은 종료됩니다. 찾아본 결과 약 2.75초 정도가 지나면 종료되어 있는 것으로 설정 되어있습니다.
-<br><br>![22](https://drive.google.com/uc?id=17enK12_kHXXk9NRfDSshQytZLurcLiDN)<br>
+<br><br>
+> ![22](https://drive.google.com/uc?id=17enK12_kHXXk9NRfDSshQytZLurcLiDN)
+<br>
 여기서 입력 받은 버스 번호는 onActivityResult라는 object에서 stirng 변수 busnum에 저장되게 했습니다. 버스 도착 정보를 얻으려면 버스 정보를 넘겨야 하니까요..!<br>
-<br>![23](https://drive.google.com/uc?id=1oLHsNp6z_PqvaVa2mArdHY2I0reJrZeP)<br><br>
+<br>
+> ![23](https://drive.google.com/uc?id=1oLHsNp6z_PqvaVa2mArdHY2I0reJrZeP)
+<br><br>
 
 #### -TTS
 다음으로 TTS는 화면상에 나타난 글자를 음성으로 읽어주는 기능입니다. 사용자로부터 입력 받은 번호에 해당하는 버스의 도착 안내 정보를 공공 데이터에서 받아오면, 이를 화면에 나타내게 됩니다. 이것을 TTS기능을 사용해 음성으로 읽도록 하여 도착 정보를 들을 수 있게 했습니다.
 
-<br>![24](https://drive.google.com/uc?id=1r8xl_7vQaCGtIdXus_LFuEr73GHZC94v)<br>
+<br>
+> ![24](https://drive.google.com/uc?id=1r8xl_7vQaCGtIdXus_LFuEr73GHZC94v)
+<br>
 
 그림 상단에 표시한 것 처럼 TTS 기능을 사용하기 위해서는 우선 main Activity class에서 TextToSpeech.OnInitListener 로부터 Implement를 해야 합니다. 그리고 TTS를 사용 할 때 쓸 언어도 설정할 수 있는데요, onInit() method에서 설정할 수 있습니다.
 
-<br>![25](https://drive.google.com/uc?id=1CKhJC0uKpw7-BXpMIduQnhSpho_VV9UE)<br>
+<br>
+> ![25](https://drive.google.com/uc?id=1CKhJC0uKpw7-BXpMIduQnhSpho_VV9UE)
+<br>
 
 먼저 아래부분에 있는 onInit method부터 설명하자면, 간단히 말해 TTS 기능의 설정 부분이라고 생각하시면 됩니다. Result 값에 대해 한국어로 설정하기 위해 KOREA라고 적힌 것이 보이시죠? 그리고 언어 설정 뿐 아니라 음성 출력시에 나오는 목소리의 높낮이와 빠르기도 조절할 수 있습니다.<br><br>
 한편, TTS 결과는 speakOut(); 이라는 method를 통해 음성 출력이 되는데요. 만약 읽을 data가 없거나 언어가 지원되지 않는 경우에는 TTS 기능이 불가능 하다는 메시지를 띄우고, 해당 사항 없이 정상 작동 하는 경우에만 speakOut(); method를 실행합니다.<br><br>
@@ -145,7 +153,9 @@ TTS를 사용하실 때 주의하실 점은, shutdown을 꼭 시키셔야 한다
 
 이제 TTS를 사용할 준비가 되었습니다! 읽을 대상이 정해지고 나면, speakOut()이라는 object를 통해 음성 출력이 됩니다. 
 아래 코드는 STT를 통해 입력받은 txtSpeechInput의 결과를 text라는 string에 저장하고, 그것을 읽어주는 부분입니다. 프로그램에서 txtSpeechInput의 값만 바꿔가며 speakOut 메소드를 사용하도록 만들었습니다. 참고로, 여기서 QUEUE_FLUSH의 의미는 큐에 있는 내용을 비우고 새로운 내용, 즉 새로운 data를 읽어주겠다는 의미입니다. 이렇게 해야 그때 그때 바뀌는 data를 읽어낼 수 있겠죠?
-<br><br>![26](https://drive.google.com/uc?id=1BEnhY8_mZ74_v8CD-jaNJQa3LD_NO4L6)<br><br>
+<br><br>
+> ![26](https://drive.google.com/uc?id=1BEnhY8_mZ74_v8CD-jaNJQa3LD_NO4L6)
+<br><br>
 
 
 
