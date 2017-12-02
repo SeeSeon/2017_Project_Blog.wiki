@@ -126,8 +126,8 @@ BusStationXMLParser는 XMLParser에서 가지고 온 버스 정류장의 정보�
 ## [ 3.인터페이스 구현 ]
 * 검은 화면과 큰 흰글씨
 <br>
-![18](https://drive.google.com/uc?id=1XPXHRIPgSnG2xfXj_VXO4Hzn9uAUBYuA)
-<br>
+![18](https://drive.google.com/uc?id=1XPXHRIPgSnG2xfXjVXO4Hzn9uAUBYuA)
+
 시각장애인 및 저시력자를 대상으로 하는 만큼, 가독성을 위해 가장 간단한 인터페이스를 구성하였다. 
 <br><br>
 * 단순한 조작
