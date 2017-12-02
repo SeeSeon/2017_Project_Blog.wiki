@@ -115,12 +115,17 @@ BusStationXMLParser는 XMLParser에서 가지고 온 버스 정류장의 정보�
 버스 도착 안내 정보는 STT(Speech to Text)기능을 통해 문자로 화면에 나타나고 TTS(Text to Speech)를 통해 사용자에게 확인 받을 수 있다. 이 때, 같은 번호의 버스 정보가 여러 개 존재할 경우 현재 위치 정류장에서 **가장 가까운 버스**의 정보를 받아온다.
 <br><br>
 ![16](https://drive.google.com/uc?id=1cq2gIdOX6AgXBlls4eDH-53WE5r2Ei3F)
+<br>
 화면에 해당 버스의 도착 정보가 나타나면, TTS기능을 이용해 사용자에게 음성으로 안내한다. 
 <br><br>
 만약 버스 정보가 존재하지 않거나 오류가 발생하는 경우에도 음성으로 안내한다.
 ![17](https://drive.google.com/uc?id=1JUNp9qOlAXCfA5Sjj3WMLQ36DDmFaa1K)
+
+***
+
 ## [ 3.인터페이스 구현 ]
 * 검은 화면과 큰 흰글씨
+<br>
 ![18](https://drive.google.com/uc?id=1hbVWk8mmKp-HbIEXuGIuLZDkBbooPqeK)
 <br>
 시각장애인 및 저시력자를 대상으로 하는 만큼, 가독성을 위해 가장 간단한 인터페이스를 구성하였다. 
