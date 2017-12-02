@@ -82,7 +82,7 @@ BusStationXMLParser는 XMLParser에서 가지고 온 버스 정류장의 정보�
 ![12](https://drive.google.com/uc?id=1vp1IKfCdIHQRECkAIcL_Xh7J_ykfyYSW)
 <br><br>
 여기서 원하는 정보는 gpslati, gpslong, nodenm이다. 파싱할 때도 다른 정보는 빼고, 저 태그의 데이터만 가지고 온다. 그 결과는 다음과 같다.
-<br>
+<br><br>
 ![13](https://drive.google.com/uc?id=1OT3d6_kPOKcYWfHk-g283EerwnQSfYyn)
 <br><br>
 이처럼 공공데이터API는 tag의 데이터만 가져와 원하는 정보만을 얻을 수 있다. 그렇게 어플이 완성되면, 사용자는 어플리케이션을 실행한 후 가장 아래에 있는 음성 버튼을 누르고, 해당 정류장에 오는 버스 리스트 중 하나를 음성으로 입력한다. 이때, 숫자는 한 글자씩, “-“는 “다시” 라고 말한다. 또한 해당 버스의 정보가 2개 이상인 경우가 있다. 이런 경우에는 가장 가까이 있는 버스에 대한 정보를 알려준다.
