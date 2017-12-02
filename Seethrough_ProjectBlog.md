@@ -99,9 +99,49 @@ BusStationXMLParser는 XMLParser에서 가지고 온 버스 정류장의 정보�
 해당 정류장에 음성으로 입력한 버스가 있는 경우에는 “○○○번 버스가 △분 후 도착합니다”라는 문구가 중간 text창에 띄워지는 동시에 음성으로 안내된다. 만약 음성으로 입력한 버스가 해당 정류장에 서지 않는 버스이거나, 예상 소요 시간이 너무 길어 버스 정보가 존재하지 않는 경우에는 “잘못된 버스 번호이거나 버스 정보가 존재하지 않습니다”라는 문구가 보여지는 동시에 이 문구 또한 음성으로 안내된다.
 
 ### Ⅱ. Google Speech를 이용한 음성인식 및 음성안내
- 예상 구글 안드로이드에서 제공하는 google speech API를 통해 버스 도착 안내에 필요한 정보를 시각장애인에게 음성으로 입력 받고, 음성으로 출력할 수 있다. 안드로이드 자체에서 제공하는 google speech API를 이용함으로써, 안드로이드 기기의 설정-일반-접근성 탭에서 기능 활성화를 조정할 수 있다. 또한, APK 내에 API를 넣음으로써, 어플리케이션이 android speech 기능을 사용할 수 있게 한다.
+ 저희는 구글 안드로이드에서 제공하는 google speech API를 통해 버스 도착 안내에 필요한 정보를 시각장애인에게 음성으로 입력 받고, 음성으로 출력할 수 있도록 만들어보았습니다. 안드로이드 자체에서 제공하는 google speech API를 이용함으로써, 안드로이드 기기의 설정-일반-접근성 탭에서 기능 활성화를 조정할 수 있는데요. 이를 두가지로 나누어 설명하면 크게 STT(Speech To Text), TTS(Text To Speech)로 나눌 수 있습니다. 
 <br><br>
- 이를 두가지로 나누어 설명하면 크게 STT(Speech To Text), TTS(Text To Speech)로 나눌 수 있다. 우선 STT는 사용자의 음성 입력을 스마트폰 화면상에 글자로 변환시켜주는 기능을 말한다. 본 어플리케이션에서는 사용자가 알고자 하는 버스의 번호를 음성으로 입력 받아 화면상에 나타내 준다. 다음으로 TTS는 화면상에 나타난 글자를 음성으로 읽어주는 기능이다. 입력 받은 번호에 해당하는 버스의 도착 안내 정보를 공공 데이터에서 받아오면, 이를 화면에 나타내게 된다. 이제 이 내용을 어플리케이션에서 음성으로 읽어주어 실시간 도착 정보를 들을 수 있게 되는 것이다.
+**-STT**
+  우선 STT는 사용자의 음성 입력을 스마트폰 화면상에 글자로 변환시켜주는 기능을 말합니다. 사용자가 알고자 하는 버스의 번호를 음성으로 입력 받아 화면상에 나타낼 수 있도록 STT를 사용하게 되었습니다. 
+<br><br>
+STT 기능이 구현되는 원리를 간략하게 설명하자면, 음성으로 입력한 input이 서버로 stream 되고, 이제 서버에서는 voice가 text로 변환되어 이를 app으로 되돌려 보내는 방식입니다.
+<br><br>
+저는 STT와 TTS 기능을 사용하기 위해 이런 몇가지 instance를 만들었는데요, 각각의 쓰임을 간단히 주석으로 달아놓았습니다. 자세한 쓰임은 잠시 후 등장하니 그 때 설명하도록 하겠습니다.
+
+<br>![19](https://drive.google.com/uc?id=1qw5vjcnYlx31RILKtucaLhb6YhvE9VVX)<br>
+
+정류장 인식 후에, 마이크 모양 버튼을 누르면 “버스 번호를 한 자리씩 숫자로 말씀하세요.”라는 말이 적힌 창이 뜨고 동시에 이 말을 음성으로 읽어줍니다. 그러면 이제 버스 번호를 한자리씩 숫자로 읽어주면 됩니다.
+
+<br>![20](https://drive.google.com/uc?id=1N_x0_oQiK3jRrhT48xCxgmcUZGMLIYy-)<br>
+
+btnSpeak이라는 이름의 이미지 버튼을 누르면 음성 입력을 받기 때문에 setOnClickListener로 음성 입력을 시작하도록 설정해 두었습니다.
+<br>
+(화면에 나타나는 창은 이런 모습입니다.)
+<br>![21](https://drive.google.com/uc?id=1tBuzGqBo-VDto4YT2fL9P-EN5x6WK8L8)<br>
+
+  사용자에게 버스 번호 입력을 안내하는 음성이 나오고 나면, ‘딩동’ 하는 소리와 함께 음성 녹음이 시작됩니다. 아래에 보이는 promptSpeechInput() 에 해당하는 부분이지요. 사용자가 더 이상 말을 하지 않으면 자동으로 종료를 인식하고 또 다시 ‘딩동’소리와 함께 녹음은 종료됩니다. 찾아본 결과 약 2.75초 정도가 지나면 종료되어 있는 것으로 설정 되어있습니다.
+<br><br>![22](https://drive.google.com/uc?id=17enK12_kHXXk9NRfDSshQytZLurcLiDN)<br>
+여기서 입력 받은 버스 번호는 onActivityResult라는 object에서 stirng 변수 busnum에 저장되게 했습니다. 버스 도착 정보를 얻으려면 버스 정보를 넘겨야 하니까요..!
+<br>![23](https://drive.google.com/uc?id=1oLHsNp6z_PqvaVa2mArdHY2I0reJrZeP)<br><br>
+
+**-TTS**
+  다음으로 TTS는 화면상에 나타난 글자를 음성으로 읽어주는 기능입니다. 사용자로부터 입력 받은 번호에 해당하는 버스의 도착 안내 정보를 공공 데이터에서 받아오면, 이를 화면에 나타내게 됩니다. 이것을 TTS기능을 사용해 음성으로 읽도록 하여 도착 정보를 들을 수 있게 했습니다.
+
+<br>![24](https://drive.google.com/uc?id=1r8xl_7vQaCGtIdXus_LFuEr73GHZC94v)<br>
+
+그림 상단에 표시한 것 처럼 TTS 기능을 사용하기 위해서는 우선 main Activity class에서 TextToSpeech.OnInitListener 로부터 Implement를 해야 합니다. 그리고 TTS를 사용 할 때 쓸 언어도 설정할 수 있는데요, onInit() method에서 설정할 수 있습니다.
+
+<br>![25](https://drive.google.com/uc?id=1CKhJC0uKpw7-BXpMIduQnhSpho_VV9UE)<br>
+
+먼저 아래부분에 있는 onInit method부터 설명하자면, 간단히 말해 TTS 기능의 설정 부분이라고 생각하시면 됩니다. Result 값에 대해 한국어로 설정하기 위해 KOREA라고 적힌 것이 보이시죠? 그리고 언어 설정 뿐 아니라 음성 출력시에 나오는 목소리의 높낮이와 빠르기도 조절할 수 있습니다.<br><br>
+한편, TTS 결과는 speakOut(); 이라는 method를 통해 음성 출력이 되는데요. 만약 읽을 data가 없거나 언어가 지원되지 않는 경우에는 TTS 기능이 불가능 하다는 메시지를 띄우고, 해당 사항 없이 정상 작동 하는 경우에만 speakOut(); method를 실행합니다.<br><br>
+TTS를 사용하실 때 주의하실 점은, shutdown을 꼭 시키셔야 한다는 점입니다! OnDestroy method를 통해 리소스를 해제시키는 것이기 때문이죠.<br><br>
+
+이제 TTS를 사용할 준비가 되었습니다! 읽을 대상이 정해지고 나면, speakOut()이라는 object를 통해 음성 출력이 됩니다. 
+아래 코드는 STT를 통해 입력받은 txtSpeechInput의 결과를 text라는 string에 저장하고, 그것을 읽어주는 부분입니다. 프로그램에서 txtSpeechInput의 값만 바꿔가며 speakOut 메소드를 사용하도록 만들었습니다. 참고로, 여기서 QUEUE_FLUSH의 의미는 큐에 있는 내용을 비우고 새로운 내용, 즉 새로운 data를 읽어주겠다는 의미입니다. 이렇게 해야 그때 그때 바뀌는 data를 읽어낼 수 있겠죠?
+<br>![26](https://drive.google.com/uc?id=1BEnhY8_mZ74_v8CD-jaNJQa3LD_NO4L6)<br>
+
+
 
 ***
 ## [ 2.프로젝트 사용 순서 ]
