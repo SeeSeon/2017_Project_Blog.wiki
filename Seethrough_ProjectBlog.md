@@ -130,7 +130,7 @@ btnSpeak이라는 이름의 이미지 버튼을 누르면 음성 입력을 받�
 <br>
 여기서 입력 받은 버스 번호는 onActivityResult라는 object에서 stirng 변수 busnum에 저장되게 했습니다. 버스 도착 정보를 얻으려면 버스 정보를 넘겨야 하니까요..!<br><br>
 
-> ![23](https://drive.google.com/uc?id=1oLHsNp6z_PqvaVa2mArdHY2I0reJrZeP)
+> ![27](https://drive.google.com/uc?id=1gkAsOE_jCWl9HbSz2n9SGbT8uPr2yJAm)
 
 <br><br>
 #### -TTS
@@ -156,20 +156,27 @@ TTS를 사용하실 때 주의하실 점은, **shutdown을 꼭 시키셔야 한�
 
 ***
 ## [ 2.프로젝트 사용 순서 ]
+
 ![14](https://drive.google.com/uc?id=1G3apaLL2F5TmNzW3InKulr7N5-Fqnrwe)
+
 <br>
 프로그램 실행 시 **GPS로 사용자의 현재 위치를 파악**하고, 현재 사용자의 좌표를 기준으로 가장 가까운 버스 정류장을 찾아 화면에 나타냅니다. 
 <br><br>
+
 ![15](https://drive.google.com/open?id=1QGLvC8nqFu0nI3nmyrD5gnlzNVVV60ca)
+
 해당 정류장이 인식된 후, 사용자는 하단의 버튼을 눌러 **타고자 하는 버스의 번호를 음성으로 입력**합니다.(예: 100-1번 버스의 경우 '일공공 다시 일' 혹은 '영공공 다시 일') 
 <br><br>
 버스 도착 안내 정보는 STT(Speech to Text)기능을 통해 문자로 화면에 나타나고 TTS(Text to Speech)를 통해 사용자에게 확인 받을 수 있습니다. 이 때, 같은 번호의 버스 정보가 여러 개 존재할 경우 현재 위치 정류장에서 **가장 가까운 버스**의 정보를 받아옵니다.
 <br><br>
+
 ![16](https://drive.google.com/uc?id=1cq2gIdOX6AgXBlls4eDH-53WE5r2Ei3F)
+
 <br>
 화면에 해당 버스의 도착 정보가 나타나면, TTS기능을 이용해 사용자에게 음성으로 안내합니다. 
 <br><br>
 만약 버스 정보가 존재하지 않거나 오류가 발생하는 경우에도 음성으로 안내합니다.
+
 ![17](https://drive.google.com/uc?id=1JUNp9qOlAXCfA5Sjj3WMLQ36DDmFaa1K)
 
 ***
