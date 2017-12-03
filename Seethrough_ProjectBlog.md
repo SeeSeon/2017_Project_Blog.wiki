@@ -37,13 +37,18 @@
 
 ## [우리의 목표]
 <br>
+
 ![4](https://drive.google.com/uc?id=1aISkwWpEqSLvhwhMFdE-JK1TncwUufoK)
+
 <br><br>
 스마트폰이 대중화되면서 시각장애인들도 스마트폰을 사용하는 비율이 높아지게 되었습니다. 이로써 시각장애인들이 스마트폰을 통해 많은 정보를 얻을 수 있게 되었다고 볼 수 있죠. 하지만 앞서 말씀드린 것과 같이, 여전히 대중교통을 이용하는 데에 있어서는 정보 파악에 부족함을 느낀다고 대답하였습니다. <br><br>
  그래서 저희는 !! 앞서 언급되었던 **정보 부족**이라는 문제점을 극복하기 위해 스마트폰을 이용하여 음성으로 안내 받는 버스 도착 안내 어플리케이션을 만들게 되었습니다.
 <br><br>
+
 ![6](https://drive.google.com/uc?id=1rmWyjEFytKNLak8A2xnHIRAhFkC6HS5R)
+
 ![7](https://drive.google.com/uc?id=1KoF4DkGTe45WXSZps2TVYx3kY_ELnKU3)
+
 <br><br>
 물론 아시다시피, 현재 마켓에는 버스 도착 정보를 얻을 수 있는 많은 어플리케이션이 나와 있습니다. **그럼에도 불구하고** 시각 장애인들이 사용하기에는 작은 버튼과 글씨, 복잡한 인터페이스, 음성인식으로 검색 및 안내 불가 등 여러 조작의 어려움으로 인해 시각장애인들은 여전히 충분한 정보를 제공 받지 못하는 상황입니다.
 <br><br>
@@ -163,7 +168,7 @@ TTS를 사용하실 때 주의하실 점은, **shutdown을 꼭 시키셔야 한�
 프로그램 실행 시 **GPS로 사용자의 현재 위치를 파악**하고, 현재 사용자의 좌표를 기준으로 가장 가까운 버스 정류장을 찾아 화면에 나타냅니다. 
 <br><br>
 
-![15](https://drive.google.com/open?id=1QGLvC8nqFu0nI3nmyrD5gnlzNVVV60ca)
+![15](https://drive.google.com/uc?id=1QGLvC8nqFu0nI3nmyrD5gnlzNVVV60ca)
 
 해당 정류장이 인식된 후, 사용자는 하단의 버튼을 눌러 **타고자 하는 버스의 번호를 음성으로 입력**합니다.(예: 100-1번 버스의 경우 '일공공 다시 일' 혹은 '영공공 다시 일') 
 <br><br>
