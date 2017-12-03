@@ -143,7 +143,7 @@ BusStationXMLParser는 XMLParser에서 가지고 온 버스 정류장의 정보�
 > ![13](https://drive.google.com/uc?id=1OT3d6_kPOKcYWfHk-g283EerwnQSfYyn)
 
 <br><br>
-이처럼 **공공데이터API는 tag의 데이터만 가져와 원하는 정보만을 얻을 수 있습니다.**
+우선 이 결과는 현재 위치의 위도, 경도를 포항 육거리 정류장의 위도, 경도값을 가져와 임의로 만든 Url로 나온 결과이며 안드로이드 스튜디오 log창에 띄운 것입니다. 이처럼 **공공데이터API는 tag의 데이터만 가져와 원하는 정보만을 얻을 수 있습니다.**
 <br><br>
 
 ### Ⅲ. Google Speech를 이용한 음성인식 및 음성안내
