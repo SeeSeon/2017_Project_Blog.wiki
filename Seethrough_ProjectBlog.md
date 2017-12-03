@@ -80,7 +80,7 @@ GPS를 이용하여 나의 위치를 확인하기 위해서는 4단계가 필요
 
 위치 관리자(LocationManager)는 시스템 서비스이므로 객체를 참조하기 위해서는 getSystemService()메소드를 사용합니다. 우선 startLocationService() 메소드를 호출하고 이 메소드 안에는 내 위치를 확인하기 위한 코드를 입력합니다. <br>
 
-![28](https://drive.google.com/uc?id=1fpDOY8Mi_5i6STUaUM3Yu3FhHl9rqLWi)
+> ![28](https://drive.google.com/uc?id=1fpDOY8Mi_5i6STUaUM3Yu3FhHl9rqLWi)
 
 빨간 박스는 위치 관리자 객체 참조, 파란 박스는 최근에 확인했던 위치 정보 확인을 의미합니다.<br>
 위치 관리자를 위한 서비스 이름은 Context.LOCATION_SERVICE이므로 이 이름을 이용해 객체를 참조한 후, 최근 위치 정보를 확인해 보는 코드를 넣으면 바로 위치 정보를 확인할 수 있습니다. Location 객체는 위도와 경도값을 가지고 있으며, getLatitude()와 getLongitude()메소드를 이용해 그 값을 확인할 수 있습니다.<br><br>
@@ -89,15 +89,15 @@ GPS를 이용하여 나의 위치를 확인하기 위해서는 4단계가 필요
 
 위치 리스너는 위치 관리자에서 전달하는 위치 정보를 받기 위해 정의된 인터페이스입니다. 즉, 위치 관리자가 위치 정보를 전달할 때 호출되므로 위치 정보를 받아 처리하기 위해서는 이 리스너의 onLocationChanged() 메소드를 구현해야 합니다. <br>
 
-![29](https://drive.google.com/uc?id=1ycIcyhLW2MxD5-Ou_sS8OFyM4sq2iNex)
+> ![29](https://drive.google.com/uc?id=1ycIcyhLW2MxD5-Ou_sS8OFyM4sq2iNex)
 
-<br><br><br>
+<br>
 
 #### 3단계 - 위치 정보 업데이트 요청하기
 
 위치 관리자는 일정한 시간 간격으로 위치 정보를 확인하거나 일정 거리 이상을 이동했을 때 위치 정보를 전달하는 기능을 제공합니다. 위치 관리자에게 현재 위치를 알려달라고 요청하기 위해서는 requestLocationUpdate() 메소드를 호출해야 하는데 파라미터로는 최소 시간과 최소 거리 그리고 위치 리스너 객체가 전달되어야 합니다.<br>
 
-![30](https://drive.google.com/uc?id=1T1V3la8NTjS-YoYu4XHc5hec7YBiPMHg)
+> ![30](https://drive.google.com/uc?id=1T1V3la8NTjS-YoYu4XHc5hec7YBiPMHg)
 
 빨간 박스는 새로 정의한 GPSListener 객체 생성, 파란 박스는 위치 관리자 객체의 requestLocationUpdates() 메소드를 호출하여 위치 정보 수신 시작을 의미합니다. 최소 시간으로는 10초, 최소 거리는 0으로 하여 10초마다 위치 정보를 전달받게 됩니다.<br><br>
 
@@ -105,6 +105,7 @@ GPS를 이용하여 나의 위치를 확인하기 위해서는 4단계가 필요
 
 GPS를 이용해 위치 정보를 받기 위한 권한은 ACCESS_FINE_LOCATION으로 정의되어 있으므로 다음과 같은 매니페스트에 권한을 추가해야 앱이 정상적으로 실행됩니다. <br>
 `<uses-permission android:name=”android.permission.ACCESS_FINE_LOCATION" />`
+<br>
 이 권한은 위험 권한으로 분류되어 있으므로 **build.gradle(Moodule:app)파일을 열고 targetSDKVersion의 값을 22로 낮추는 것**도 잊지 말아야 합니다 !
 
 ### Ⅱ. 공공데이터 API불러오기 
