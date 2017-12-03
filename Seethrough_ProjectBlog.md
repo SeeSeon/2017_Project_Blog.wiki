@@ -129,7 +129,7 @@ XMLParser는 URL을 이용해서 XMLPullParser 객체를 반환합니다. 이 �
 <br><br>
 BusStationXMLParser는 XMLParser에서 가지고 온 버스 정류장의 정보를 이용해서 원하는 값을 BusStationDatas 객체에 저장해서 리스트를 만듭니다. 생성자로 handler를 받는 이유는! 쓰레드를 사용했기 때문에 파싱이 끝난 후 Activity 에 끝났다는 것을 전달하기 위함입니다. 또한 부모 class인 getXMLParser(“utf-8”)을 이용해서 XMLPullParser 객체를 받아오고 있습니다.
 <br><br>
-34번 째 줄은 getEventType()를 사용해서 현재 사건인지를 조사하며, 여기서 얻은 정보는 START_DOCUMENT(문서 처음), END_DOCUMENT(문서 끝), START_TAG(태그의 시작(<tag>), END_TAG(</tag>), TEXT(데이터)중 하나가 될 것입니다. 35번째 줄의 tagIdentifier는 각 태그를 식별하고 해당 태그의 데이터를 가져오기 위한 변수입니다. 그리고 next 에서드를 사용해서 다음 사건을 조사하면서 문서를 처음부터 순회합니다. getName 메서드는 태그를 가져오고, getText는 데이터를 가져오는 역할을 합니다. parsing이 끝나면 handler에게 empty message를 보내 줍니다.
+32번 째 줄은 getEventType()를 사용해서 현재 사건인지를 조사하며, 여기서 얻은 정보는 START_DOCUMENT(문서 처음), END_DOCUMENT(문서 끝), START_TAG(태그의 시작(<tag>), END_TAG(</tag>), TEXT(데이터)중 하나가 될 것입니다. 33번째 줄의 tagIdentifier는 각 태그를 식별하고 해당 태그의 데이터를 가져오기 위한 변수입니다. 그리고 next 에서드를 사용해서 다음 사건을 조사하면서 문서를 처음부터 순회합니다. getName 메서드는 태그를 가져오고, getText는 데이터를 가져오는 역할을 합니다. parsing이 끝나면 handler에게 empty message를 보내 줍니다.
 <br><br>
 실제 받아오는 버스 정류장 정보에 대해서는 다음과 같습니다.
 <br>
