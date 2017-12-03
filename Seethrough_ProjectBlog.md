@@ -202,7 +202,7 @@ TTS를 사용하실 때 주의하실 점은, **shutdown을 꼭 시키셔야 한�
 ***
 ## [ 2.프로젝트 사용 순서 ]
 
-![14](https://drive.google.com/uc?id=1G3apaLL2F5TmNzW3InKulr7N5-Fqnrwe)
+> ![14](https://drive.google.com/uc?id=1G3apaLL2F5TmNzW3InKulr7N5-Fqnrwe)
 
 <br>
 프로그램 실행 시 **GPS로 사용자의 현재 위치를 파악**하고, 현재 사용자의 좌표를 기준으로 가장 가까운 버스 정류장을 찾아 화면에 나타냅니다. 
